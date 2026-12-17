@@ -1,0 +1,21 @@
+{
+  "ok": true,
+  "status_code": 200,
+  "latency_sec": 125.185,
+  "ttft_sec": 94.126,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 3380876,
+    "completion_tokens": 2598,
+    "total_tokens": 3383474,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2441
+    }
+  },
+  "content": "{\"question_id\":\"Q10\",\"answer\":\"Houston declared Apollo 11 GO for staging: \\\"Apollo ll, this is Houston. You are GO for staging.\\\"\",\"not_found\":false,\"claims\":[{\"id\":\"c1\",\"text\":\"Mission Control declared Apollo 11 GO for staging.\",\"type\":\"single\",\"citations\":[{\"file\":\"as11-tec\",\"marker\":\"[as11-tec p.3]\",\"page\":3,\"quote\":\"Apollo ll, this is Houston. You are GO for staging.\"},{\"file\":\"as11-tec\",\"marker\":\"[as11-tec p.5]\",\"page\":5,\"quote\":\"11, this is Houston. You are GO for staging. Over.\"}]}]}",
+  "reasoning_chars": 11746,
+  "stream_chunks": 742
+}

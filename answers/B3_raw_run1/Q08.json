@@ -1,0 +1,21 @@
+{
+  "ok": true,
+  "status_code": 200,
+  "latency_sec": 487.528,
+  "ttft_sec": 86.7,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 3380883,
+    "completion_tokens": 21283,
+    "total_tokens": 3402166,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 21169
+    }
+  },
+  "content": "{\n  \"question_id\": \"Q08\",\n  \"answer\": \"Not found: I could not locate two verifiable points in the provided OCR corpus where the Apollo 12 LM onboard transcript (as12-lm) and the Apollo 12 air-to-ground transcript (as12-tec) record the same surface-work moment with different wording or detail. Both transcripts are noisy and heavily clipped, and any apparent differences I could see were transcription or OCR artifacts rather than substantiated discrepancies.\",\n  \"not_found\": true,\n  \"claims\": []\n}",
+  "reasoning_chars": 101454,
+  "stream_chunks": 7028
+}

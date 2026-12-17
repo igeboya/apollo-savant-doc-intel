@@ -1,0 +1,23 @@
+{
+  "ok": true,
+  "status_code": 200,
+  "latency_sec": 16.087,
+  "ttft_sec": 11.434,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 141375,
+    "completion_tokens": 189,
+    "total_tokens": 141564,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 136
+    }
+  },
+  "content": "{\"question_id\": \"Q09\", \"answer\": \"The corpus contains no Apollo 17 material, so the Apollo 17 crew's comments about the lunar rover fender are not found.\", \"not_found\": true, \"claims\": []}",
+  "reasoning_chars": 746,
+  "stream_chunks": 22,
+  "b2_chunks_k": 272,
+  "b2_est_tokens": 149964
+}

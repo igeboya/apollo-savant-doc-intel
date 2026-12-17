@@ -1,0 +1,21 @@
+{
+  "ok": true,
+  "status_code": 200,
+  "latency_sec": 544.586,
+  "ttft_sec": 109.134,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 3380891,
+    "completion_tokens": 16370,
+    "total_tokens": 3397261,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 15582
+    }
+  },
+  "content": "{\n  \"question_id\": \"Q03\",\n  \"answer\": \"Communications, docking, computer/alarms, and power problems all recur in more than one mission.\",\n  \"not_found\": false,\n  \"claims\": [\n    {\n      \"id\": \"c1\",\n      \"text\": \"Communications readability or noise problems recurred on Apollo 11 and Apollo 13.\",\n      \"type\": \"recurrence\",\n      \"citations\": [\n        {\n          \"file\": \"as11-tec\",\n          \"marker\": \"[as11-tec p.80]\",\n          \"page\": 80,\n          \"quote\": \"Apollo 11, this is Houston. We are having difficulty reading you through the noise. Could you read back again, please?\"\n        },\n        {\n          \"file\": \"as13-tec\",\n          \"marker\": \"[as13-tec p.166]\",\n          \"page\": 166,\n          \"quote\": \"Read you good now. Seems like we've had a little trouble with the COMM today.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"c2\",\n      \"text\": \"Docking capture or latch difficulties recurred on Apollo 12 and Apollo 14.\",\n      \"type\": \"recurrence\",\n      \"citations\": [\n        {\n          \"file\": \"as12-tec\",\n          \"marker\": \"[as12-tec p.27]\",\n          \"page\": 27,\n          \"quote\": \"Okay, Houston. We backed out a little bit, and that last time I hit it pretty good and we're Just not getting - getting the capture latches in there.\"\n        },\n        {\n          \"file\": \"as14-tec\",\n          \"marker\": \"[as14-tec p.29]\",\n          \"page\": 29,\n          \"quote\": \"Okay, Houston. I hit it pretty good and held 4 seconds on contact and we did not latch.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"c3\",\n      \"text\": \"Computer program alarms recurred on Apollo 11 and Apollo 12.\",\n      \"type\": \"recurrence\",\n      \"citations\": [\n        {\n          \"file\": \"as11-tec\",\n          \"marker\": \"[as11-tec p.314]\",\n          \"page\": 314,\n          \"quote\": \"Roger. 1201 alarm. We're GO. Same type. We're GO.\"\n        },\n        {\n          \"file\": \"as12-tec\",\n          \"marker\": \"[as12-tec p.12]\",\n          \"page\": 12,\n          \"quote\": \"He Just gave it a VERB 96; let me look at the alarm. Yes, it's 20430 again.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"c4\",\n      \"text\": \"Electrical power loss or bus undervoltage recurred on Apollo 12 and Apollo 13.\",\n      \"type\": \"recurrence\",\n      \"citations\": [\n        {\n          \"file\": \"as12-cm\",\n          \"marker\": \"[as12-cm p.5]\",\n          \"page\": 5,\n          \"quote\": \"I got three FUEL CELL lights, an AC BUS light, a FUEL CELL DISCONNECT, AC BUS OVERLOAD i and 2, MAIN BUS A and B out.\"\n        },\n        {\n          \"file\": \"as13-tec\",\n          \"marker\": \"[as13-tec p.167]\",\n          \"page\": 167,\n          \"quote\": \"Houston, we've had a problem. We've had a MAIN B BUS UNDERVOLT.\"\n        }\n      ]\n    }\n  ]\n}",
+  "reasoning_chars": 69050,
+  "stream_chunks": 2572
+}

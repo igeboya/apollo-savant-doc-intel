@@ -1,0 +1,121 @@
+{
+  "question_id": "Q02",
+  "answer": "Using only the supplied excerpts, the earliest explicit problem or anomaly mentions are: Apollo 10, water-system air and bubble trouble; Apollo 11, a large middle-gimbal angle; Apollo 12, mission-event-timer trouble; Apollo 13, an early inboard cutoff and engine problem; Apollo 14, a weak or unreadable CDR microphone; Apollo 15, a short in the DELTA-V THRUST A switch.",
+  "not_found": false,
+  "claims": [
+    {
+      "id": "c1",
+      "text": "Apollo 10's earliest explicit problem mention in the supplied excerpts is the water-system air and bubble report.",
+      "type": "single",
+      "citations": [
+        {
+          "file": "as10-tec",
+          "marker": "[as10-tec p.189]",
+          "page": 189,
+          "quote": "There was lots of air in it on the initial lervicing, and it's continued just to get"
+        },
+        {
+          "file": "as10-tec",
+          "marker": "[as10-tec p.189]",
+          "page": 189,
+          "quote": "the little 'hand-held centrifu6e, all it does is slink the big bubbles to the bottom."
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "text": "Apollo 11's earliest explicit anomaly mention in the supplied excerpts is the large middle-gimbal angle.",
+      "type": "single",
+      "citations": [
+        {
+          "file": "as11-tec",
+          "marker": "[as11-tec p.36]",
+          "page": 36,
+          "quote": "We see your middle gimbal angle getting pretty big."
+        },
+        {
+          "file": "as11-tec",
+          "marker": "[as11-tec p.36]",
+          "page": 36,
+          "quote": "Well, it was, Charlie, but in going from one AUTO maneuver to another, we took over control and have gone around gimbal lock; and we're about to give control back to the DAP."
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "text": "Apollo 12's earliest explicit problem mention in the supplied excerpts is the mission-event-timer trouble.",
+      "type": "single",
+      "citations": [
+        {
+          "file": "as12-tec",
+          "marker": "[as12-tec p.40]",
+          "page": 40,
+          "quote": "We're having all kinds of time %rith this - trouble with this mission timer; we've had to reset that thing twice already."
+        },
+        {
+          "file": "as12-tec",
+          "marker": "[as12-tec p.40]",
+          "page": 40,
+          "quote": "So, we keep get%lng our little pitch fork, and I Just think that we're going to have a lot of trouble with it"
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "text": "Apollo 13's earliest explicit problem mention in the supplied excerpts is the early inboard cutoff and engine problem.",
+      "type": "single",
+      "citations": [
+        {
+          "file": "as13-tec",
+          "marker": "[as13-tec p.12]",
+          "page": 12,
+          "quote": "we don't have too much of a handle on why the inboard cut off early"
+        },
+        {
+          "file": "as13-tec",
+          "marker": "[as13-tec p.12]",
+          "page": 12,
+          "quote": "it apparently was an engine problem and not a switch-select function."
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "text": "Apollo 14's earliest explicit problem mention in the supplied excerpts is the weak or unreadable CDR microphone.",
+      "type": "single",
+      "citations": [
+        {
+          "file": "as14-tec",
+          "marker": "[as14-tec p.92]",
+          "page": 92,
+          "quote": "Al, this is Houston. You're very very weak. Would you repeat?"
+        },
+        {
+          "file": "as14-tec",
+          "marker": "[as14-tec p.92]",
+          "page": 92,
+          "quote": "Roger, Al. For some reason, you're not nearly as readable as Ed is, and it sounds like - well, I guess I can't really say what the problem is there on - on your mike."
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "text": "Apollo 15's earliest explicit problem mention in the supplied excerpts is the short in the DELTA-V THRUST A switch.",
+      "type": "single",
+      "citations": [
+        {
+          "file": "as15-tec",
+          "marker": "[as15-tec p.60]",
+          "page": 60,
+          "quote": "we're interested in finding out exactly where in your DELTA-V THRUST A switch the short see_s to be."
+        },
+        {
+          "file": "as15-tec",
+          "marker": "[as15-tec p.60]",
+          "page": 60,
+          "quote": "And we're - all of us down here are convinced that it's either in that switch or physically very near that switch."
+        }
+      ]
+    }
+  ]
+}

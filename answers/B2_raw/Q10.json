@@ -1,0 +1,23 @@
+{
+  "ok": true,
+  "status_code": 200,
+  "latency_sec": 86.13,
+  "ttft_sec": 9.729,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 140273,
+    "completion_tokens": 3922,
+    "total_tokens": 144195,
+    "prompt_tokens_details": {
+      "cached_tokens": 384
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 3691
+    }
+  },
+  "content": "{\n  \"question_id\": \"Q10\",\n  \"answer\": \"Mission Control declared the crew GO for staging: \\\"Apollo ll, this is Houston. You are GO for staging.\\\"\",\n  \"not_found\": false,\n  \"claims\": [\n    {\n      \"id\": \"c1\",\n      \"text\": \"During Apollo 11 ascent, Mission Control gave GO calls, including GO for staging and a report that thrust was GO on all engines.\",\n      \"type\": \"single\",\n      \"citations\": [\n        {\n          \"file\": \"as11-tec\",\n          \"marker\": \"[as11-tec p.3]\",\n          \"page\": 3,\n          \"quote\": \"Apollo ll, this is Houston. You are GO for staging.\"\n        },\n        {\n          \"file\": \"as11-tec\",\n          \"marker\": \"[as11-tec p.3]\",\n          \"page\": 3,\n          \"quote\": \"il, Houston. Thrust is GO, all engines. You're looking good.\"\n        }\n      ]\n    }\n  ]\n}",
+  "reasoning_chars": 19782,
+  "stream_chunks": 1220,
+  "b2_chunks_k": 306,
+  "b2_est_tokens": 149755
+}

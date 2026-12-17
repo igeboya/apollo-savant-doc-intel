@@ -1,0 +1,21 @@
+{
+  "ok": true,
+  "status_code": 200,
+  "latency_sec": 356.387,
+  "ttft_sec": 105.006,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 3380672,
+    "completion_tokens": 13339,
+    "total_tokens": 3394011,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 12858
+    }
+  },
+  "content": "{\n  \"question_id\": \"Q01\",\n  \"answer\": \"The Apollo 11 descent transcript shows a 1202 alarm, a 1201 alarm, and a later 1202 acknowledgment; Mission Control called the crew GO on the alarms.\",\n  \"not_found\": false,\n  \"claims\": [\n    {\n      \"id\": \"c1\",\n      \"text\": \"A 1202 program alarm was reported during descent, and a later 1202 was acknowledged by Mission Control.\",\n      \"type\": \"single\",\n      \"citations\": [\n        {\n          \"file\": \"as11-tec\",\n          \"page\": 311,\n          \"quote\": \"Give us a reading on the 1202 PROGRAM ALARM.\"\n        },\n        {\n          \"file\": \"as11-tec\",\n          \"page\": 313,\n          \"quote\": \"Eagle, looking great. You're GO. Roger. 1202. We copy it.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"c2\",\n      \"text\": \"Mission Control responded to the descent program alarms with GO calls.\",\n      \"type\": \"single\",\n      \"citations\": [\n        {\n          \"file\": \"as11-tec\",\n          \"page\": 311,\n          \"quote\": \"Roger. We got - We're GO on that alarm.\"\n        },\n        {\n          \"file\": \"as11-tec\",\n          \"page\": 313,\n          \"quote\": \"Roger. 1201 alarm. We're GO. Same type. We're GO.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"c3\",\n      \"text\": \"The next alarm was reported at 3000 feet as 1201, and the earlier alarm had been tied to a 1668 indication.\",\n      \"type\": \"single\",\n      \"citations\": [\n        {\n          \"file\": \"as11-tec\",\n          \"page\": 313,\n          \"quote\": \"3000 feet. PROGRAM ALARM. Copy. 1201\"\n        },\n        {\n          \"file\": \"as11-tec\",\n          \"page\": 311,\n          \"quote\": \"Same alarm, and it appears to come up when we have a 1668 up.\"\n        }\n      ]\n    }\n  ]\n}",
+  "reasoning_chars": 55746,
+  "stream_chunks": 3847
+}

@@ -1,0 +1,21 @@
+{
+  "ok": true,
+  "status_code": 200,
+  "latency_sec": 253.87,
+  "ttft_sec": 93.512,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 3380661,
+    "completion_tokens": 9319,
+    "total_tokens": 3389980,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 9117
+    }
+  },
+  "content": "{\"question_id\":\"Q10\",\"answer\":\"In the Apollo 11 air-to-ground transcript, Mission Control (CAP COM) clears the crew as GO: for example, 'Apollo 11, this is Houston. You are GO for staging.' A second clear GO call comes before separation: 'Apollo 11, this is Houston. You're GO for separation. Our systems recommendation is arm both PYRO buses.'\",\"not_found\":false,\"claims\":[{\"id\":\"c1\",\"text\":\"Mission Control gives the Apollo 11 crew explicit GO calls, including GO for staging and GO for separation.\",\"type\":\"single\",\"citations\":[{\"file\":\"as11-tec\",\"page\":3,\"quote\":\"Apollo ll, this is Houston. You are GO for staging.\"},{\"file\":\"as11-tec\",\"page\":20,\"quote\":\"Apollo ll, this is Houston. You're GO for separation. Our systems recommendation is arm both PYRO buses.\"}]}]}",
+  "reasoning_chars": 37802,
+  "stream_chunks": 2655
+}

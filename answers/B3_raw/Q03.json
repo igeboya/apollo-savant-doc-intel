@@ -1,0 +1,21 @@
+{
+  "ok": true,
+  "status_code": 200,
+  "latency_sec": 1212.409,
+  "ttft_sec": 107.774,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 3380891,
+    "completion_tokens": 42753,
+    "total_tokens": 3423644,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 42045
+    }
+  },
+  "content": "{\n  \"question_id\": \"Q03\",\n  \"answer\": \"With the citations I can verify, the clear cross-mission recurrence is a major ascent-system failure: Apollo 12 lost its guidance platform/electrical power during launch, and Apollo 13 had an early S-II inboard engine cutoff. I could not pin verifiable page citations for the other recurring nuisances discussed in the corpus (COMM/antenna lock, camera failures, water-system leaks, cooling and program alarms), so they are not claimed here.\",\n  \"not_found\": false,\n  \"claims\": [\n    {\n      \"id\": \"c1\",\n      \"text\": \"Major ascent-system failures recurred on more than one mission: Apollo 12 lost its platform during launch, and Apollo 13 had an early S-II inboard engine cutoff.\",\n      \"type\": \"recurrence\",\n      \"citations\": [\n        {\n          \"file\": \"as12-cm\",\n          \"marker\": \"[as12-cm p.5]\",\n          \"page\": 5,\n          \"quote\": \"Okay. We Just lost the platform, gang. I don't know what happened here; we had everything in the world drop out.\"\n        },\n        {\n          \"file\": \"as13-tec\",\n          \"marker\": \"[as13-tec p.10]\",\n          \"page\": 10,\n          \"quote\": \"Jim, Houston. We don't have the story on why the inboard out was early, but the other engines are GO and you are GO.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"c2\",\n      \"text\": \"On Apollo 12 the ascent anomaly involved loss of the guidance platform and possibly a lightning strike.\",\n      \"type\": \"single\",\n      \"citations\": [\n        {\n          \"file\": \"as12-cm\",\n          \"marker\": \"[as12-cm p.5]\",\n          \"page\": 5,\n          \"quote\": \"Okay. We Just lost the platform, gang. I don't know what happened here; we had everything in the world drop out.\"\n        },\n        {\n          \"file\": \"as12-tec\",\n          \"marker\": \"[as12-tec p.5]\",\n          \"page\": 5,\n          \"quote\": \"Okay. Now we'll straighten out our problems here. I don't know what happened; I'm not sure we didn't get hit by lightning.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"c3\",\n      \"text\": \"Apollo 13's inboard engine cut off early during ascent, and the ground later confirmed the other engines were GO.\",\n      \"type\": \"single\",\n      \"citations\": [\n        {\n          \"file\": \"as13-tec\",\n          \"marker\": \"[as13-tec p.9]\",\n          \"page\": 9,\n          \"quote\": \"We confirm inboard out, 13. You're looking good.\"\n        },\n        {\n          \"file\": \"as13-tec\",\n          \"marker\": \"[as13-tec p.10]\",\n          \"page\": 10,\n          \"quote\": \"Jim, Houston. We don't have the story on why the inboard out was early, but the other engines are GO and you are GO.\"\n        }\n      ]\n    }\n  ]\n}",
+  "reasoning_chars": 187322,
+  "stream_chunks": 7071
+}

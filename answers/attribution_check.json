@@ -1,0 +1,824 @@
+{
+  "note": "Role verification is set-level (whether the claimed role appears among the speaker codes of matched corpus lines), not exact quote-to-role mapping. Speaker roles and GET times in claim prose are NOT verified by verify_citations.py.",
+  "total_claims_checked": 14,
+  "summary": {
+    "clean": 12,
+    "ocr_repaired": 2,
+    "unreadable": 0,
+    "mismatch": 0
+  },
+  "claims": [
+    {
+      "question_id": "Q02",
+      "claim_id": "c5",
+      "roles_in_claim": [
+        "CMP"
+      ],
+      "gets_in_claim": [],
+      "corpus_speakers_exact": [
+        "CMP"
+      ],
+      "corpus_speakers_ocr_repaired": [
+        "CMP"
+      ],
+      "corpus_gets_exact": [],
+      "corpus_gets_ocr_repaired": [
+        "O0:03:14:58",
+        "O0:03:16:52",
+        "O0:03:17:52"
+      ],
+      "raw_speaker_codes_seen": [
+        "CMP",
+        "CMl°"
+      ],
+      "status": "clean",
+      "evidence": [
+        {
+          "file": "as14-tec",
+          "resolved_page": 27,
+          "matched_lines": [
+            {
+              "line": "O0 03 14 58 CMP Okay, Houston. We hit it twice and - Sure looks",
+              "raw_get": "O0 03 14 58",
+              "raw_speaker": "CMP",
+              "canon_speaker": "CMP",
+              "ocr_repaired": true
+            },
+            {
+              "line": "O0 03 17 52 CMl° Okay, Houston. We backed out a little bit, and that",
+              "raw_get": "O0 03 17 52",
+              "raw_speaker": "CMl°",
+              "canon_speaker": "CMP",
+              "ocr_repaired": true
+            }
+          ]
+        },
+        {
+          "file": "as14-tec",
+          "resolved_page": 27,
+          "matched_lines": [
+            {
+              "line": "back out here and try it again.",
+              "raw_get": null,
+              "raw_speaker": null,
+              "canon_speaker": null,
+              "ocr_repaired": false
+            },
+            {
+              "line": "O0 03 16 52 CMP Man, we'd better back off here and think about this",
+              "raw_get": "O0 03 16 52",
+              "raw_speaker": "CMP",
+              "canon_speaker": "CMP",
+              "ocr_repaired": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "Q04",
+      "claim_id": "c1",
+      "roles_in_claim": [
+        "CDR",
+        "CMP"
+      ],
+      "gets_in_claim": [],
+      "corpus_speakers_exact": [
+        "CDR",
+        "CMP"
+      ],
+      "corpus_speakers_ocr_repaired": [],
+      "corpus_gets_exact": [
+        "00:00:01:12"
+      ],
+      "corpus_gets_ocr_repaired": [
+        "00:O0:00:39"
+      ],
+      "raw_speaker_codes_seen": [
+        "CDR",
+        "CMP"
+      ],
+      "status": "clean",
+      "evidence": [
+        {
+          "file": "as12-cm",
+          "resolved_page": 5,
+          "matched_lines": [
+            {
+              "line": "00 O0 00 39 CMP I lost a whole bunch of stuff; I don't know - -",
+              "raw_get": "00 O0 00 39",
+              "raw_speaker": "CMP",
+              "canon_speaker": "CMP",
+              "ocr_repaired": true
+            }
+          ]
+        },
+        {
+          "file": "as12-tec",
+          "resolved_page": 4,
+          "matched_lines": [
+            {
+              "line": "00 00 01 12 CDR I got three fuel cell lights, an ac bus light;",
+              "raw_get": "00 00 01 12",
+              "raw_speaker": "CDR",
+              "canon_speaker": "CDR",
+              "ocr_repaired": false
+            },
+            {
+              "line": "a fuel cell disconnect, ac bus overload 1 and 2,",
+              "raw_get": null,
+              "raw_speaker": null,
+              "canon_speaker": null,
+              "ocr_repaired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "Q04",
+      "claim_id": "c2",
+      "roles_in_claim": [
+        "CDR",
+        "CMP"
+      ],
+      "gets_in_claim": [],
+      "corpus_speakers_exact": [
+        "CDR",
+        "CMP"
+      ],
+      "corpus_speakers_ocr_repaired": [
+        "CMP"
+      ],
+      "corpus_gets_exact": [],
+      "corpus_gets_ocr_repaired": [
+        "00:00:O0:50",
+        "00:O0:01:09",
+        "00:O0:O1:02"
+      ],
+      "raw_speaker_codes_seen": [
+        "CDR",
+        "CMP",
+        "CMl°"
+      ],
+      "status": "clean",
+      "evidence": [
+        {
+          "file": "as12-cm",
+          "resolved_page": 5,
+          "matched_lines": [
+            {
+              "line": "00 00 O0 50 CMP I can't see; there's something wrong.",
+              "raw_get": "00 00 O0 50",
+              "raw_speaker": "CMP",
+              "canon_speaker": "CMP",
+              "ocr_repaired": true
+            },
+            {
+              "line": "00 O0 01 09 CMl° I can't - There's nothing I can tell is wrong, Pete.",
+              "raw_get": "00 O0 01 09",
+              "raw_speaker": "CMl°",
+              "canon_speaker": "CMP",
+              "ocr_repaired": true
+            }
+          ]
+        },
+        {
+          "file": "as12-tec",
+          "resolved_page": 4,
+          "matched_lines": [
+            {
+              "line": "00 O0 O1 02 CDR Okay, we Just lost the platform, gang. I don't",
+              "raw_get": "00 O0 O1 02",
+              "raw_speaker": "CDR",
+              "canon_speaker": "CDR",
+              "ocr_repaired": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "Q04",
+      "claim_id": "c3",
+      "roles_in_claim": [
+        "CDR"
+      ],
+      "gets_in_claim": [],
+      "corpus_speakers_exact": [
+        "CC",
+        "CDR"
+      ],
+      "corpus_speakers_ocr_repaired": [],
+      "corpus_gets_exact": [],
+      "corpus_gets_ocr_repaired": [
+        "00:O0:O1:39",
+        "O0:O0:01:36"
+      ],
+      "raw_speaker_codes_seen": [
+        "CC",
+        "CDR"
+      ],
+      "status": "clean",
+      "evidence": [
+        {
+          "file": "as12-cm",
+          "resolved_page": 6,
+          "matched_lines": [
+            {
+              "line": "00 O0 O1 39 CDR Try FCE to AUXILIARY. What the hell is that?",
+              "raw_get": "00 O0 O1 39",
+              "raw_speaker": "CDR",
+              "canon_speaker": "CDR",
+              "ocr_repaired": true
+            }
+          ]
+        },
+        {
+          "file": "as12-tec",
+          "resolved_page": 4,
+          "matched_lines": [
+            {
+              "line": "O0 O0 01 36 CC Apollo 12, Houston. Try SCE to auxiliary.",
+              "raw_get": "O0 O0 01 36",
+              "raw_speaker": "CC",
+              "canon_speaker": "CC",
+              "ocr_repaired": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "Q04",
+      "claim_id": "c4",
+      "roles_in_claim": [
+        "CMP"
+      ],
+      "gets_in_claim": [],
+      "corpus_speakers_exact": [
+        "CC",
+        "CMP"
+      ],
+      "corpus_speakers_ocr_repaired": [],
+      "corpus_gets_exact": [
+        "00:00:03:35"
+      ],
+      "corpus_gets_ocr_repaired": [
+        "O0:00:02:19"
+      ],
+      "raw_speaker_codes_seen": [
+        "CC",
+        "CMP"
+      ],
+      "status": "clean",
+      "evidence": [
+        {
+          "file": "as12-tec",
+          "resolved_page": 5,
+          "matched_lines": [
+            {
+              "line": "O0 00 02 19 CC Apollo 12, Houston. Try to reset your fuel",
+              "raw_get": "O0 00 02 19",
+              "raw_speaker": "CC",
+              "canon_speaker": "CC",
+              "ocr_repaired": true
+            }
+          ]
+        },
+        {
+          "file": "as12-cm",
+          "resolved_page": 8,
+          "matched_lines": [
+            {
+              "line": "00 00 03 35 CMP I'll tell you what I think happened. We lost all",
+              "raw_get": "00 00 03 35",
+              "raw_speaker": "CMP",
+              "canon_speaker": "CMP",
+              "ocr_repaired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "Q04",
+      "claim_id": "c5",
+      "roles_in_claim": [
+        "CDR"
+      ],
+      "gets_in_claim": [],
+      "corpus_speakers_exact": [
+        "CDR"
+      ],
+      "corpus_speakers_ocr_repaired": [],
+      "corpus_gets_exact": [
+        "00:00:03:17"
+      ],
+      "corpus_gets_ocr_repaired": [
+        "O0:O0:04:06"
+      ],
+      "raw_speaker_codes_seen": [
+        "CDR"
+      ],
+      "status": "clean",
+      "evidence": [
+        {
+          "file": "as12-tec",
+          "resolved_page": 5,
+          "matched_lines": [
+            {
+              "line": "00 00 03 17 CDR Think we need to do a little more all-weather",
+              "raw_get": "00 00 03 17",
+              "raw_speaker": "CDR",
+              "canon_speaker": "CDR",
+              "ocr_repaired": false
+            }
+          ]
+        },
+        {
+          "file": "as12-cm",
+          "resolved_page": 9,
+          "matched_lines": [
+            {
+              "line": "O0 O0 04 06 CDR Hey, that's one of the better SIMs, believe me.",
+              "raw_get": "O0 O0 04 06",
+              "raw_speaker": "CDR",
+              "canon_speaker": "CDR",
+              "ocr_repaired": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "Q04",
+      "claim_id": "c6",
+      "roles_in_claim": [
+        "CDR",
+        "CMP"
+      ],
+      "gets_in_claim": [],
+      "corpus_speakers_exact": [
+        "CDR",
+        "CMP"
+      ],
+      "corpus_speakers_ocr_repaired": [],
+      "corpus_gets_exact": [
+        "00:00:09:06"
+      ],
+      "corpus_gets_ocr_repaired": [
+        "O0:O0:1_:17",
+        "O0:O0:1_:27"
+      ],
+      "raw_speaker_codes_seen": [
+        "CDR",
+        "CMP"
+      ],
+      "status": "clean",
+      "evidence": [
+        {
+          "file": "as12-cm",
+          "resolved_page": 14,
+          "matched_lines": [
+            {
+              "line": "00 00 09 06 CMP Something took care of those panels, I'll say that",
+              "raw_get": "00 00 09 06",
+              "raw_speaker": "CMP",
+              "canon_speaker": "CMP",
+              "ocr_repaired": false
+            }
+          ]
+        },
+        {
+          "file": "as12-tec",
+          "resolved_page": 9,
+          "matched_lines": [
+            {
+              "line": "O0 O0 1_ 17 CDR Okay. And then what do you want us to do, reset",
+              "raw_get": "O0 O0 1_ 17",
+              "raw_speaker": "CDR",
+              "canon_speaker": "CDR",
+              "ocr_repaired": true
+            },
+            {
+              "line": "O0 O0 1_ 27 CDR Okay. What do you all figure - I think we got",
+              "raw_get": "O0 O0 1_ 27",
+              "raw_speaker": "CDR",
+              "canon_speaker": "CDR",
+              "ocr_repaired": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "Q05",
+      "claim_id": "c1",
+      "roles_in_claim": [
+        "CDR",
+        "CMP"
+      ],
+      "gets_in_claim": [
+        "00:00:38:46",
+        "00:00:39:04"
+      ],
+      "corpus_speakers_exact": [
+        "CC",
+        "CDR",
+        "CMP"
+      ],
+      "corpus_speakers_ocr_repaired": [],
+      "corpus_gets_exact": [
+        "00:00:39:04",
+        "00:00:39:10"
+      ],
+      "corpus_gets_ocr_repaired": [
+        "00:00:B8:46"
+      ],
+      "raw_speaker_codes_seen": [
+        "CC",
+        "CDR",
+        "CMP"
+      ],
+      "status": "ocr_repaired",
+      "evidence": [
+        {
+          "file": "as11-cm",
+          "resolved_page": 7,
+          "matched_lines": [
+            {
+              "line": "00 00 B8 46 CMP OPTICS ZERO is OFF. I'mgoing to Jettison the",
+              "raw_get": "00 00 B8 46",
+              "raw_speaker": "CMP",
+              "canon_speaker": "CMP",
+              "ocr_repaired": true
+            }
+          ]
+        },
+        {
+          "file": "as11-tec",
+          "resolved_page": 7,
+          "matched_lines": [
+            {
+              "line": "00 00 39 04 CDR Houston, Apollo 11. Read you on VHF t Simplex.",
+              "raw_get": "00 00 39 04",
+              "raw_speaker": "CDR",
+              "canon_speaker": "CDR",
+              "ocr_repaired": false
+            },
+            {
+              "line": "00 00 39 10 CC Roger, 11. This is Houston. We're reading you",
+              "raw_get": "00 00 39 10",
+              "raw_speaker": "CC",
+              "canon_speaker": "CC",
+              "ocr_repaired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "Q05",
+      "claim_id": "c2",
+      "roles_in_claim": [
+        "CMP"
+      ],
+      "gets_in_claim": [
+        "00:00:39:40",
+        "00:00:39:10"
+      ],
+      "corpus_speakers_exact": [
+        "CC",
+        "CMP"
+      ],
+      "corpus_speakers_ocr_repaired": [],
+      "corpus_gets_exact": [
+        "00:00:39:10"
+      ],
+      "corpus_gets_ocr_repaired": [
+        "O0:00:39:40"
+      ],
+      "raw_speaker_codes_seen": [
+        "CC",
+        "CMP"
+      ],
+      "status": "ocr_repaired",
+      "evidence": [
+        {
+          "file": "as11-cm",
+          "resolved_page": 8,
+          "matched_lines": [
+            {
+              "line": "O0 00 39 40 CMP I Jettisoned the optics; I hope they went. Did",
+              "raw_get": "O0 00 39 40",
+              "raw_speaker": "CMP",
+              "canon_speaker": "CMP",
+              "ocr_repaired": true
+            }
+          ]
+        },
+        {
+          "file": "as11-tec",
+          "resolved_page": 7,
+          "matched_lines": [
+            {
+              "line": "00 00 39 10 CC Roger, 11. This is Houston. We're reading you",
+              "raw_get": "00 00 39 10",
+              "raw_speaker": "CC",
+              "canon_speaker": "CC",
+              "ocr_repaired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "Q05",
+      "claim_id": "c3",
+      "roles_in_claim": [
+        "CMP"
+      ],
+      "gets_in_claim": [
+        "00:00:39:55",
+        "00:00:39:10"
+      ],
+      "corpus_speakers_exact": [
+        "CC",
+        "CMP"
+      ],
+      "corpus_speakers_ocr_repaired": [],
+      "corpus_gets_exact": [
+        "00:00:39:10",
+        "00:00:39:55"
+      ],
+      "corpus_gets_ocr_repaired": [],
+      "raw_speaker_codes_seen": [
+        "CC",
+        "CMP"
+      ],
+      "status": "clean",
+      "evidence": [
+        {
+          "file": "as11-cm",
+          "resolved_page": 8,
+          "matched_lines": [
+            {
+              "line": "00 00 39 55 CMP Can't really tell here. I think I'm seeing the",
+              "raw_get": "00 00 39 55",
+              "raw_speaker": "CMP",
+              "canon_speaker": "CMP",
+              "ocr_repaired": false
+            }
+          ]
+        },
+        {
+          "file": "as11-tec",
+          "resolved_page": 7,
+          "matched_lines": [
+            {
+              "line": "00 00 39 10 CC Roger, 11. This is Houston. We're reading you",
+              "raw_get": "00 00 39 10",
+              "raw_speaker": "CC",
+              "canon_speaker": "CC",
+              "ocr_repaired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "Q06",
+      "claim_id": "c1",
+      "roles_in_claim": [
+        "CDR",
+        "LMP"
+      ],
+      "gets_in_claim": [],
+      "corpus_speakers_exact": [
+        "CDR",
+        "LMP"
+      ],
+      "corpus_speakers_ocr_repaired": [],
+      "corpus_gets_exact": [
+        "02:07:55:35",
+        "02:07:58:25"
+      ],
+      "corpus_gets_ocr_repaired": [
+        "_:_:02:07"
+      ],
+      "raw_speaker_codes_seen": [
+        "55",
+        "CDR",
+        "LMP"
+      ],
+      "status": "clean",
+      "evidence": [
+        {
+          "file": "as13-tec",
+          "resolved_page": 167,
+          "matched_lines": [
+            {
+              "line": "_ _ 02 07 55 20 CDR I believe we've had a problem here.",
+              "raw_get": "_ _ 02 07",
+              "raw_speaker": "55",
+              "canon_speaker": null,
+              "ocr_repaired": true
+            },
+            {
+              "line": "02 07 55 35 CDR Houston, we've had a problem. We've had a",
+              "raw_get": "02 07 55 35",
+              "raw_speaker": "CDR",
+              "canon_speaker": "CDR",
+              "ocr_repaired": false
+            },
+            {
+              "line": "And as I recall, MAIN B was the one that had had",
+              "raw_get": null,
+              "raw_speaker": null,
+              "canon_speaker": null,
+              "ocr_repaired": false
+            }
+          ]
+        },
+        {
+          "file": "as13-tec",
+          "resolved_page": 168,
+          "matched_lines": [
+            {
+              "line": "02 07 58 25 LMP Yes. We got a MAIN BUS A UNDERVOLT now, too,",
+              "raw_get": "02 07 58 25",
+              "raw_speaker": "LMP",
+              "canon_speaker": "LMP",
+              "ocr_repaired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "Q06",
+      "claim_id": "c2",
+      "roles_in_claim": [
+        "CDR",
+        "LMP"
+      ],
+      "gets_in_claim": [],
+      "corpus_speakers_exact": [
+        "CDR",
+        "LMP"
+      ],
+      "corpus_speakers_ocr_repaired": [],
+      "corpus_gets_exact": [
+        "02:07:57:30"
+      ],
+      "corpus_gets_ocr_repaired": [
+        "02:07:56:l0",
+        "and:we:had:a"
+      ],
+      "raw_speaker_codes_seen": [
+        "CDR",
+        "LMP",
+        "PGNCS"
+      ],
+      "status": "clean",
+      "evidence": [
+        {
+          "file": "as13-tec",
+          "resolved_page": 167,
+          "matched_lines": [
+            {
+              "line": "02 07 56 l0 LMP Okay. Right now, Houston, the voltage is - is",
+              "raw_get": "02 07 56 l0",
+              "raw_speaker": "LMP",
+              "canon_speaker": "LMP",
+              "ocr_repaired": true
+            }
+          ]
+        },
+        {
+          "file": "as13-tec",
+          "resolved_page": 168,
+          "matched_lines": [
+            {
+              "line": "02 07 57 30 CDR And, Houston, we had a RESTART on our computer",
+              "raw_get": "02 07 57 30",
+              "raw_speaker": "CDR",
+              "canon_speaker": "CDR",
+              "ocr_repaired": false
+            },
+            {
+              "line": "and we had a PGNCS light and the RESTART RESF.£.",
+              "raw_get": "and we had a",
+              "raw_speaker": "PGNCS",
+              "canon_speaker": null,
+              "ocr_repaired": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "Q06",
+      "claim_id": "c4",
+      "roles_in_claim": [
+        "LMP"
+      ],
+      "gets_in_claim": [],
+      "corpus_speakers_exact": [
+        "CC",
+        "LMP"
+      ],
+      "corpus_speakers_ocr_repaired": [],
+      "corpus_gets_exact": [
+        "02:08:00:35",
+        "02:08:00:53"
+      ],
+      "corpus_gets_ocr_repaired": [],
+      "raw_speaker_codes_seen": [
+        "CC",
+        "LMP"
+      ],
+      "status": "clean",
+      "evidence": [
+        {
+          "file": "as13-tec",
+          "resolved_page": 168,
+          "matched_lines": [
+            {
+              "line": "02 08 00 35 CC 13, Houston. We'd like you to attempt to recon-",
+              "raw_get": "02 08 00 35",
+              "raw_speaker": "CC",
+              "canon_speaker": "CC",
+              "ocr_repaired": false
+            }
+          ]
+        },
+        {
+          "file": "as13-tec",
+          "resolved_page": 168,
+          "matched_lines": [
+            {
+              "line": "02 08 00 53 LMP Okay, Houston. I'm showing - I tried to reset",
+              "raw_get": "02 08 00 53",
+              "raw_speaker": "LMP",
+              "canon_speaker": "LMP",
+              "ocr_repaired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "Q07",
+      "claim_id": "c6",
+      "roles_in_claim": [
+        "LMP"
+      ],
+      "gets_in_claim": [],
+      "corpus_speakers_exact": [
+        "CC",
+        "LMP"
+      ],
+      "corpus_speakers_ocr_repaired": [],
+      "corpus_gets_exact": [
+        "04:09:46:23",
+        "04:09:46:51"
+      ],
+      "corpus_gets_ocr_repaired": [],
+      "raw_speaker_codes_seen": [
+        "CC",
+        "LMP-LM"
+      ],
+      "status": "clean",
+      "evidence": [
+        {
+          "file": "as14-tec",
+          "resolved_page": 355,
+          "matched_lines": [
+            {
+              "line": "04 09 46 23 CC Roger, Kitty Hawk. And, while we've got that dis-",
+              "raw_get": "04 09 46 23",
+              "raw_speaker": "CC",
+              "canon_speaker": "CC",
+              "ocr_repaired": false
+            }
+          ]
+        },
+        {
+          "file": "as14-tec",
+          "resolved_page": 355,
+          "matched_lines": [
+            {
+              "line": "04 09 46 51 LMP-LM Yes, Houston, it just changed while I was tapping",
+              "raw_get": "04 09 46 51",
+              "raw_speaker": "LMP-LM",
+              "canon_speaker": "LMP",
+              "ocr_repaired": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

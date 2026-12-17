@@ -1,0 +1,83 @@
+{
+  "question_id": "Q03",
+  "answer": "Several problem kinds recur across missions: electrical/power failures (Apollo 12 and Apollo 15), computer program alarms (Apollo 12 and Apollo 15), communications/antenna trouble (Apollo 13 and Apollo 15), and docking-probe trouble (Apollo 12 and Apollo 14).",
+  "not_found": false,
+  "claims": [
+    {
+      "id": "c1",
+      "text": "Power/electrical problems occurred on more than one mission.",
+      "type": "recurrence",
+      "citations": [
+        {
+          "file": "as12-tec",
+          "marker": "[as12-tec p.5]",
+          "page": 5,
+          "quote": "Okay. I have a good GDC, and A1 has got the fuel cells back on, and we'll be working on our ac buses."
+        },
+        {
+          "file": "as15-tec",
+          "marker": "[as15-tec p.94]",
+          "page": 94,
+          "quote": "We had an AC BUS 2 light and a MAIN BUS B UNDERVOLT. Voltage looks good, and AC BUS 2 looks good."
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "text": "Docking-probe problems occurred on more than one mission.",
+      "type": "recurrence",
+      "citations": [
+        {
+          "file": "as12-tec",
+          "marker": "[as12-tec p.26]",
+          "page": 26,
+          "quote": "Man, we'd better back off here and think about this one, Houston."
+        },
+        {
+          "file": "as14-tec",
+          "marker": "[as14-tec p.29]",
+          "page": 29,
+          "quote": "I hit it pretty good and held 4 seconds on contact and we did not latch."
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "text": "Computer program alarms occurred on more than one mission.",
+      "type": "recurrence",
+      "citations": [
+        {
+          "file": "as12-tec",
+          "marker": "[as12-tec p.12]",
+          "page": 12,
+          "quote": "Okay. We Just got a PROG_AM ALARM 20430, whatever that is."
+        },
+        {
+          "file": "as15-tec",
+          "marker": "[as15-tec p.330]",
+          "page": 330,
+          "quote": "Houston. We had a PROGRAM alarm 1106 noted."
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "text": "Communications/antenna problems occurred on more than one mission.",
+      "type": "recurrence",
+      "citations": [
+        {
+          "file": "as13-tec",
+          "marker": "[as13-tec p.204]",
+          "page": 204,
+          "quote": "We're having difficulty getting commands into the spacecraft. We'd like you to cycle your UP TELEMETRY switch to COMMAND RESET and OFF and then back to NORMAL. Over."
+        },
+        {
+          "file": "as15-tec",
+          "marker": "[as15-tec p.94]",
+          "page": 94,
+          "quote": "About that time we had a loss of S-band. I don't know whether it was coincidental or not."
+        }
+      ]
+    }
+  ]
+}

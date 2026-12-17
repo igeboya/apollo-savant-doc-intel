@@ -1,0 +1,64 @@
+{
+  "question_id": "Q03",
+  "answer": "With the citations I can verify, the clear cross-mission recurrence is a major ascent-system failure: Apollo 12 lost its guidance platform/electrical power during launch, and Apollo 13 had an early S-II inboard engine cutoff. I could not pin verifiable page citations for the other recurring nuisances discussed in the corpus (COMM/antenna lock, camera failures, water-system leaks, cooling and program alarms), so they are not claimed here.",
+  "not_found": false,
+  "claims": [
+    {
+      "id": "c1",
+      "text": "Major ascent-system failures recurred on more than one mission: Apollo 12 lost its platform during launch, and Apollo 13 had an early S-II inboard engine cutoff.",
+      "type": "recurrence",
+      "citations": [
+        {
+          "file": "as12-cm",
+          "marker": "[as12-cm p.5]",
+          "page": 5,
+          "quote": "Okay. We Just lost the platform, gang. I don't know what happened here; we had everything in the world drop out."
+        },
+        {
+          "file": "as13-tec",
+          "marker": "[as13-tec p.10]",
+          "page": 10,
+          "quote": "Jim, Houston. We don't have the story on why the inboard out was early, but the other engines are GO and you are GO."
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "text": "On Apollo 12 the ascent anomaly involved loss of the guidance platform and possibly a lightning strike.",
+      "type": "single",
+      "citations": [
+        {
+          "file": "as12-cm",
+          "marker": "[as12-cm p.5]",
+          "page": 5,
+          "quote": "Okay. We Just lost the platform, gang. I don't know what happened here; we had everything in the world drop out."
+        },
+        {
+          "file": "as12-tec",
+          "marker": "[as12-tec p.5]",
+          "page": 5,
+          "quote": "Okay. Now we'll straighten out our problems here. I don't know what happened; I'm not sure we didn't get hit by lightning."
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "text": "Apollo 13's inboard engine cut off early during ascent, and the ground later confirmed the other engines were GO.",
+      "type": "single",
+      "citations": [
+        {
+          "file": "as13-tec",
+          "marker": "[as13-tec p.9]",
+          "page": 9,
+          "quote": "We confirm inboard out, 13. You're looking good."
+        },
+        {
+          "file": "as13-tec",
+          "marker": "[as13-tec p.10]",
+          "page": 10,
+          "quote": "Jim, Houston. We don't have the story on why the inboard out was early, but the other engines are GO and you are GO."
+        }
+      ]
+    }
+  ]
+}

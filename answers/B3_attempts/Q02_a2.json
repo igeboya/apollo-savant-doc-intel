@@ -1,0 +1,121 @@
+{
+  "question_id": "Q02",
+  "answer": "Per mission, the earliest substantive anomaly I found was: Apollo 10, loss of the ISS; Apollo 11, a CRYO PRESS light; Apollo 12, the launch-time electrical collapse; Apollo 13, the early inboard cutoff; Apollo 14, failure to capture during LM docking; Apollo 15, an unexpected SPS THRUST light after docking.",
+  "not_found": false,
+  "claims": [
+    {
+      "id": "c1",
+      "text": "Apollo 10: the earliest explicit loss was the ISS, with the number-1 ball drifting; the crew asked G&C to work out how to recapture it.",
+      "type": "single",
+      "citations": [
+        {
+          "file": "as10-tec",
+          "marker": "[as10-tec p.5]",
+          "page": 5,
+          "quote": "The only thing we've lost now is the ISS. That number 1 ball is Just drifting all over the place, and we'll have to catch it later."
+        },
+        {
+          "file": "as10-tec",
+          "marker": "[as10-tec p.5]",
+          "page": 5,
+          "quote": "We'd like to have the G&C guys think about how we're going to get that thing, because it's Just drifting, Just floating."
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "text": "Apollo 11: the first reported spacecraft caution was a CRYO PRESS light during LM operations; Houston had the crew turn on the 02 fans manually and keep the 02 heaters in AUTOMATIC.",
+      "type": "single",
+      "citations": [
+        {
+          "file": "as11-tec",
+          "marker": "[as11-tec p.25]",
+          "page": 25,
+          "quote": "Houston, we are S[P. We have a CRYO PRESS light."
+        },
+        {
+          "file": "as11-tec",
+          "marker": "[as11-tec p.25]",
+          "page": 25,
+          "quote": "Roger, 11. We reconmend you turn the 02 fans on manually and ensure that the 02 heaters are in the AUTOMATIC position."
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "text": "Apollo 12: the first anomaly was the launch-time electrical collapse that dropped the platform; the crew suspected a lightning strike.",
+      "type": "single",
+      "citations": [
+        {
+          "file": "as12-tec",
+          "marker": "[as12-tec p.4]",
+          "page": 4,
+          "quote": "Yes. Okay. We Just lost the platform, gang. I don't know what happened here; we had everything in the world drop out."
+        },
+        {
+          "file": "as12-tec",
+          "marker": "[as12-tec p.5]",
+          "page": 5,
+          "quote": "Okay. Now we'll straighten out our problems here. I don't know what happened; I'm not sure we didn't get hit by lightning."
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "text": "Apollo 13: the first notable launch anomaly was the early inboard engine cutoff; Houston said it did not yet know why the inboard went out early but that the other engines and the crew were GO.",
+      "type": "single",
+      "citations": [
+        {
+          "file": "as13-tec",
+          "marker": "[as13-tec p.10]",
+          "page": 10,
+          "quote": "And, Houston, what's the story on engine 5?"
+        },
+        {
+          "file": "as13-tec",
+          "marker": "[as13-tec p.10]",
+          "page": 10,
+          "quote": "Jim, Houston. We don't have the story on why the inboard out was early, but the other engines are GO and you are GO."
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "text": "Apollo 14: the first significant anomaly was the failed LM docking capture; the CMP backed out after two contacts and then called for a rethink.",
+      "type": "single",
+      "citations": [
+        {
+          "file": "as14-tec",
+          "marker": "[as14-tec p.27]",
+          "page": 27,
+          "quote": "Okay, Houston. We hit it twice and - Sure looks like we're closing fast enough. I'm going to back back out here and try it again."
+        },
+        {
+          "file": "as14-tec",
+          "marker": "[as14-tec p.27]",
+          "page": 27,
+          "quote": "Man, we'd better back off here and think about this one, Houston."
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "text": "Apollo 15: the first reported spacecraft anomaly after docking was an unexpected SPS THRUST light on the EMS; Houston responded by having the crew pull both SPS pilot-valve circuit breakers.",
+      "type": "single",
+      "citations": [
+        {
+          "file": "as15-tec",
+          "marker": "[as15-tec p.27]",
+          "page": 27,
+          "quote": "Okay; that all went fairly nominally, and the only different thing we've noticed is the SPS THRUST light on the EMS is now on. And we don't know when it came on; somewhere in the process here."
+        },
+        {
+          "file": "as15-tec",
+          "marker": "[as15-tec p.27]",
+          "page": 27,
+          "quote": "15, Houston. We'd like you to pull both SPS PILOT VALVE circuit breakers on panel 8,"
+        }
+      ]
+    }
+  ]
+}

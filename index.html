@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apollo 10–15 Transcripts: 3.38M Full-Context vs. BM25 RAG</title>
+<style>
+  :root {
+    --bg: #0b0f17; --panel: #131a26; --panel-2: #192232; --border: #263248;
+    --text: #e6edf7; --muted: #93a4bd; --cyan: #38bdf8; --amber: #f59e0b;
+    --green: #10b981; --red: #f43f5e;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: radial-gradient(circle at 15% 0%, #152238 0%, var(--bg) 55%); color: var(--text); font-family: var(--sans); line-height: 1.55; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 32px 20px 64px; }
+  .badge { display: inline-block; font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--cyan); background: rgba(56,189,248,0.1); border: 1px solid rgba(56,189,248,0.3); padding: 4px 10px; border-radius: 999px; }
+  h1 { margin: 12px 0 8px; font-size: clamp(26px, 4vw, 38px); line-height: 1.15; }
+  .subtitle { color: var(--muted); max-width: 860px; margin: 0 0 24px; font-size: 15px; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 28px; }
+  .kpi { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+  .kpi-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+  .kpi-val { font-family: var(--mono); font-size: 24px; font-weight: 700; margin: 6px 0 4px; }
+  .kpi-sub { font-size: 12.5px; color: var(--muted); }
+  .c-cyan { color: var(--cyan); } .c-amber { color: var(--amber); } .c-green { color: var(--green); } .c-red { color: var(--red); }
+  .section-title { font-size: 20px; margin: 34px 0 12px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .tab-btn { background: var(--panel); color: var(--muted); border: 1px solid var(--border); padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 13.5px; font-weight: 600; }
+  .tab-btn:hover { border-color: var(--cyan); color: var(--text); }
+  .tab-btn.active { background: rgba(56,189,248,0.14); border-color: var(--cyan); color: var(--cyan); }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 18px; }
+  .compare-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-top: 14px; }
+  .arm-box { background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+  .arm-box.b3 { border-top: 3px solid var(--cyan); } .arm-box.b2 { border-top: 3px solid var(--amber); }
+  .arm-head { display: flex; justify-content: space-between; align-items: center; font-family: var(--mono); font-size: 12.5px; margin-bottom: 8px; }
+  .pill { font-family: var(--mono); font-size: 11px; padding: 2px 8px; border-radius: 999px; font-weight: 600; }
+  .pill-win { background: rgba(16,185,129,0.15); color: var(--green); border: 1px solid rgba(16,185,129,0.35); }
+  .pill-b2 { background: rgba(245,158,11,0.15); color: var(--amber); border: 1px solid rgba(245,158,11,0.35); }
+  .pill-tie { background: rgba(147,164,189,0.15); color: var(--muted); border: 1px solid rgba(147,164,189,0.3); }
+  .quote { font-family: var(--mono); font-size: 12px; background: rgba(0,0,0,0.28); border-left: 3px solid var(--cyan); padding: 8px 10px; margin: 8px 0; border-radius: 0 6px 6px 0; color: #dbe7f5; }
+  .quote.b2q { border-left-color: var(--amber); }
+  .mission-row { display: grid; grid-template-columns: 110px 1fr 1fr; gap: 10px; padding: 8px 10px; border-bottom: 1px solid var(--border); font-size: 13px; align-items: start; }
+  .mission-row.hdr { font-family: var(--mono); font-size: 11.5px; color: var(--muted); text-transform: uppercase; }
+  .warn-banner { background: rgba(244,63,94,0.1); border: 1px solid rgba(244,63,94,0.35); border-radius: 12px; padding: 14px 18px; margin-bottom: 18px; font-size: 13.5px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 10px; border-bottom: 1px solid var(--border); }
+  th { font-family: var(--mono); font-size: 11.5px; color: var(--muted); text-transform: uppercase; }
+  .mono { font-family: var(--mono); font-size: 12px; }
+  @media (max-width: 700px) { .mission-row { grid-template-columns: 1fr; } table { display: block; overflow-x: auto; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="badge" id="hdr-badge"></span>
+  <h1>Apollo 10–15 Mission Transcripts: 3.38M Full-Context vs. Fair BM25 RAG</h1>
+  <p class="subtitle">
+    Generated programmatically by <code>build_demo.py</code> from primary JSON logs. Full-context <strong>B3</strong> is <strong>not</strong> better than BM25 RAG <strong>B2</strong> overall: B2 scored 10/10 and won Q03 &amp; Q08, but B3 was stronger on <strong>4 of 10 questions (Q01 more complete, Q02, Q04, Q06)</strong>. Final citations use <strong>verifier-resolved PDF pages</strong>.
+  </p>
+
+  <div class="kpi-grid" id="kpi-grid"></div>
+  <div class="warn-banner" id="failure-mode-banner"></div>
+
+  <div class="section-title">
+    <span>1. Evidence Spotlight</span>
+    <button class="tab-btn" id="ocr-toggle-btn">Quotes: Raw OCR (Exact JSON) · Click for Whitespace-normalized view</button>
+  </div>
+  <div class="tabs" id="spotlight-tabs">
+    <button class="tab-btn active" data-tab="q02">Q02: Earliest Anomaly (4/6 Contradict B2)</button>
+    <button class="tab-btn" data-tab="q06">Q06: Apollo 13 First Problem Report</button>
+    <button class="tab-btn" data-tab="q04">Q04: Apollo 12 Launch vs Post-Flight</button>
+    <button class="tab-btn" data-tab="losses">Honest Losses: Q03, Q08 &amp; Retries</button>
+  </div>
+  <div class="card" id="spotlight-body"></div>
+
+  <h2 class="section-title">2. Full Q01–Q10 Evaluation Matrix</h2>
+  <p class="subtitle" style="margin-bottom:12px;">Outcome labels are our qualitative judgment, not verifier output. Tokens and latencies reflect the final recorded run in <code>run_config.json</code>.</p>
+  <div class="tabs" id="matrix-filters">
+    <button class="tab-btn active" data-filter="all">All (10)</button>
+    <button class="tab-btn" data-filter="b3">B3 Stronger (4)</button>
+    <button class="tab-btn" data-filter="b2">B2 Won (2)</button>
+    <button class="tab-btn" data-filter="tie">Ties (4)</button>
+  </div>
+  <div class="card" style="padding: 8px 16px;">
+    <table>
+      <thead>
+        <tr><th>Q-ID</th><th>Topic</th><th>Attempts</th><th>B3 Final</th><th>B2</th><th>B3 Tokens / Latency</th><th>B2 Tokens / Latency</th><th>Outcome</th></tr>
+      </thead>
+      <tbody id="matrix-body"></tbody>
+    </table>
+  </div>
+
+  <h2 class="section-title">3. Main B3 Failure Mode (All 18 Failed Citations) &amp; Per-Claim Attribution Audit</h2>
+  <div class="compare-grid">
+    <div class="card" style="margin-bottom:0;" id="diag-card"></div>
+    <div class="card" style="margin-bottom:0;" id="attr-card"></div>
+  </div>
+</div>
+
+<script>
+const DATA = {"b3_run1_summary": {"answers": 10, "answers_passed": 7, "claims": 36, "claims_passed": 33, "citations": 72, "citations_quote_found": 67, "model_page_exact": 30, "model_page_within_1": 42, "model_page_within_5": 53, "model_page_far_over_15": 0}, "b3_final_summary": {"answers": 10, "answers_passed": 8, "claims": 35, "claims_passed": 34, "citations": 70, "citations_quote_found": 68, "model_page_exact": 36, "model_page_within_1": 48, "model_page_within_5": 58, "model_page_far_over_15": 0}, "b2_summary": {"answers": 10, "answers_passed": 10, "claims": 39, "claims_passed": 39, "citations": 82, "citations_quote_found": 82, "model_page_exact": 79, "model_page_within_1": 79, "model_page_within_5": 81, "model_page_far_over_15": 0}, "run_config": {"model": "subq-savant-1.4", "temperature": "omitted (API default 1)", "max_tokens": "omitted (unbounded)", "system_prompt_sha256": "865723cb6e8b8b1ef69a9b7cb725c36f06c8c62590b015cdff9c62b1a722b5ee", "corpus_file": "corpus_F.txt", "corpus_sha256": "13ed1c4578acc09e12fa02994a7a7296d2bd879754247a96e8a6cfd74a22f1e8", "updated_utc": "2026-12-16T16:12:35.286244+00:00", "b2_params": {"chunk_boundary": "1 PDF page per [asXX-yyy p.N] marker", "target_context_tokens": 150000, "chars_per_token_est": 2.85}, "arms": {"B3": {"Q01": {"ok": true, "prompt_tokens": 3380812, "completion_tokens": 23845, "latency_sec": 386.383}, "Q02": {"ok": true, "prompt_tokens": 3380886, "completion_tokens": 15245, "latency_sec": 493.626}, "Q03": {"ok": true, "prompt_tokens": 3380891, "completion_tokens": 42753, "latency_sec": 1212.409}, "Q04": {"ok": true, "prompt_tokens": 3380895, "completion_tokens": 25007, "latency_sec": 658.489}, "Q05": {"ok": true, "prompt_tokens": 3380878, "completion_tokens": 31052, "latency_sec": 668.197}, "Q06": {"ok": true, "prompt_tokens": 3380877, "completion_tokens": 12514, "latency_sec": 359.617}, "Q07": {"ok": true, "prompt_tokens": 3380875, "completion_tokens": 34023, "latency_sec": 610.783}, "Q08": {"ok": true, "prompt_tokens": 3380883, "completion_tokens": 32103, "latency_sec": 726.355}, "Q09": {"ok": true, "prompt_tokens": 3380885, "completion_tokens": 125, "latency_sec": 91.036}, "Q10": {"ok": true, "prompt_tokens": 3380876, "completion_tokens": 2598, "latency_sec": 125.185}}, "B2": {"Q01": {"ok": true, "prompt_tokens": 137932, "completion_tokens": 18374, "latency_sec": 285.145, "b2_chunks_k": 290, "b2_est_tokens": 149542}, "Q02": {"ok": true, "prompt_tokens": 134756, "completion_tokens": 17009, "latency_sec": 389.014, "b2_chunks_k": 258, "b2_est_tokens": 149644}, "Q03": {"ok": true, "prompt_tokens": 128389, "completion_tokens": 12542, "latency_sec": 179.462, "b2_chunks_k": 242, "b2_est_tokens": 149909}, "Q04": {"ok": true, "prompt_tokens": 135629, "completion_tokens": 30767, "latency_sec": 467.478, "b2_chunks_k": 263, "b2_est_tokens": 149511}, "Q05": {"ok": true, "prompt_tokens": 136709, "completion_tokens": 16149, "latency_sec": 347.562, "b2_chunks_k": 264, "b2_est_tokens": 149635}, "Q06": {"ok": true, "prompt_tokens": 139373, "completion_tokens": 5777, "latency_sec": 85.096, "b2_chunks_k": 282, "b2_est_tokens": 149782}, "Q07": {"ok": true, "prompt_tokens": 138418, "completion_tokens": 18422, "latency_sec": 276.665, "b2_chunks_k": 286, "b2_est_tokens": 149606}, "Q08": {"ok": true, "prompt_tokens": 135100, "completion_tokens": 4891, "latency_sec": 91.668, "b2_chunks_k": 283, "b2_est_tokens": 149827}, "Q09": {"ok": true, "prompt_tokens": 141375, "completion_tokens": 189, "latency_sec": 16.087, "b2_chunks_k": 272, "b2_est_tokens": 149964}, "Q10": {"ok": true, "prompt_tokens": 140273, "completion_tokens": 3922, "latency_sec": 86.13, "b2_chunks_k": 306, "b2_est_tokens": 149755}}}}, "sanity_check": {"corpus_path": "corpus_F.txt", "sha256": "13ed1c4578acc09e12fa02994a7a7296d2bd879754247a96e8a6cfd74a22f1e8", "bytes": 9639400, "lines": 241407, "total_markers": 6958, "file_counts": {"as10-tec": 867, "as11-cm": 248, "as11-tec": 626, "as12-cm": 447, "as12-lm": 452, "as12-tec": 1067, "as13-tec": 765, "as14-tec": 1008, "as15-tec": 1478}, "problems": [], "passed": true}, "failure_diagnosis": {"search_scope": "all_9_corpus_files", "fuzzy_threshold": 90, "total_failed_citations": 18, "class_counts": {"exists_other_file": 18, "exists_same_file_far": 0, "exists_same_file_near": 0, "not_found_anywhere": 0}, "exists_other_file_breakdown": {"same_mission": 5, "different_mission": 13}, "not_found_anywhere_subclasses": {"multi_turn_joined": 0, "ocr_fixed": 0, "other": 0}, "items": [{"source_file": "Q02_a1.json", "claim_id": "c3", "cited_file": "as12-tec", "cited_page": 4, "verifier_why": "no_match_57", "quote": "I lost a whole bunch of stuff; I don't know - -", "classification": "exists_other_file", "sub_class": null, "best_match_file": "as12-cm", "best_match_page": 5, "best_match_score": 100.0, "same_mission": true}, {"source_file": "Q02_a1.json", "claim_id": "c3", "cited_file": "as12-tec", "cited_page": 4, "verifier_why": "no_match_55", "quote": "We had a whole bunch of buses drop out.", "classification": "exists_other_file", "sub_class": null, "best_match_file": "as12-cm", "best_match_page": 5, "best_match_score": 100.0, "same_mission": true}, {"source_file": "Q02_a2.json", "claim_id": "c1", "cited_file": "as10-tec", "cited_page": 5, "verifier_why": "no_match_55", "quote": "The only thing we've lost now is the ISS. That number 1 ball is Just drifting all over the place, and we'll have to catch it later.", "classification": "exists_other_file", "sub_class": null, "best_match_file": "as12-tec", "best_match_page": 6, "best_match_score": 100.0, "same_mission": false}, {"source_file": "Q02_a2.json", "claim_id": "c1", "cited_file": "as10-tec", "cited_page": 5, "verifier_why": "no_match_58", "quote": "We'd like to have the G&C guys think about how we're going to get that thing, because it's Just drifting, Just floating.", "classification": "exists_other_file", "sub_class": null, "best_match_file": "as12-tec", "best_match_page": 6, "best_match_score": 100.0, "same_mission": false}, {"source_file": "Q02_a3.json", "claim_id": "c3", "cited_file": "as12-tec", "cited_page": 4, "verifier_why": "no_match_57", "quote": "I lost a whole bunch of stuff; I don't know - -", "classification": "exists_other_file", "sub_class": null, "best_match_file": "as12-cm", "best_match_page": 5, "best_match_score": 100.0, "same_mission": true}, {"source_file": "Q02_a3.json", "claim_id": "c3", "cited_file": "as12-tec", "cited_page": 4, "verifier_why": "no_match_56", "quote": "Roger. We had a whole bunch of buses drop out.", "classification": "exists_other_file", "sub_class": null, "best_match_file": "as12-cm", "best_match_page": 5, "best_match_score": 100.0, "same_mission": true}, {"source_file": "Q02_a4.json", "claim_id": "c1", "cited_file": "as10-tec", "cited_page": 3, "verifier_why": "no_match_52", "quote": "Okay, understand. And can you give us the good words like let's get that DSKY - I mean the IMU calmed down. It's rolling all over the place.", "classification": "exists_other_file", "sub_class": null, "best_match_file": "as12-tec", "best_match_page": 6, "best_match_score": 100.0, "same_mission": false}, {"source_file": "Q02_a4.json", "claim_id": "c1", "cited_file": "as10-tec", "cited_page": 3, "verifier_why": "no_match_60", "quote": "Okay, Pete. And if you do a mode 4, it'll be on the backup.", "classification": "exists_other_file", "sub_class": null, "best_match_file": "as12-tec", "best_match_page": 6, "best_match_score": 100.0, "same_mission": false}, {"source_file": "Q02_a4.json", "claim_id": "c3", "cited_file": "as12-tec", "cited_page": 4, "verifier_why": "no_match_57", "quote": "I lost a whole bunch of stuff; I don't know - -", "classification": "exists_other_file", "sub_class": null, "best_match_file": "as12-cm", "best_match_page": 5, "best_match_score": 100.0, "same_mission": true}, {"source_file": "Q03_a1.json", "claim_id": "c3", "cited_file": "as12-tec", "cited_page": 29, "verifier_why": "no_match_57", "quote": "Okay, Houston. I hit it pretty good and held 4 seconds on contact and we did not latch.", "classification": "exists_other_file", "sub_class": null, "best_match_file": "as14-tec", "best_match_page": 29, "best_match_score": 100.0, "same_mission": false}, {"source_file": "Q03_a1.json", "claim_id": "c4", "cited_file": "as14-tec", "cited_page": 575, "verifier_why": "no_match_58", "quote": "Houston, I'm sure sorry the TV didn't work.", "classification": "exists_other_file", "sub_class": null, "best_match_file": "as12-lm", "best_match_page": 256, "best_match_score": 100.0, "same_mission": false}, {"source_file": "Q03_a1.json", "claim_id": "c4", "cited_file": "as15-tec", "cited_page": 567, "verifier_why": "no_match_66", "quote": "I tell you, that TV cable is going to be - is really making me mad.", "classification": "exists_other_file", "sub_class": null, "best_match_file": "as12-lm", "best_match_page": 391, "best_match_score": 98.4, "same_mission": false}, {"source_file": "Q03_a3.json", "claim_id": "c2", "cited_file": "as12-tec", "cited_page": 27, "verifier_why": "no_match_56", "quote": "Okay, Houston. We backed out a little bit, and that last time I hit it pretty good and we're Just not getting - getting the capture latches in there.", "classification": "exists_other_file", "sub_class": null, "best_match_file": "as14-tec", "best_match_page": 27, "best_match_score": 100.0, "same_mission": false}, {"source_file": "Q03_a4.json", "claim_id": "c2", "cited_file": "as12-tec", "cited_page": 26, "verifier_why": "no_match_61", "quote": "Man, we'd better back off here and think about this one, Houston.", "classification": "exists_other_file", "sub_class": null, "best_match_file": "as14-tec", "best_match_page": 27, "best_match_score": 100.0, "same_mission": false}, {"source_file": "Q03_a4.json", "claim_id": "c3", "cited_file": "as15-tec", "cited_page": 330, "verifier_why": "no_match_56", "quote": "Houston. We had a PROGRAM alarm 1106 noted.", "classification": "exists_other_file", "sub_class": null, "best_match_file": "as14-tec", "best_match_page": 338, "best_match_score": 100.0, "same_mission": false}, {"source_file": "Q03_a4.json", "claim_id": "c4", "cited_file": "as13-tec", "cited_page": 204, "verifier_why": "no_match_55", "quote": "We're having difficulty getting commands into the spacecraft. We'd like you to cycle your UP TELEMETRY switch to COMMAND RESET and OFF and then back to NORMAL. Over.", "classification": "exists_other_file", "sub_class": null, "best_match_file": "as11-tec", "best_match_page": 206, "best_match_score": 100.0, "same_mission": false}, {"source_file": "Q03_a5.json", "claim_id": "c1", "cited_file": "as12-tec", "cited_page": 861, "verifier_why": "no_match_62", "quote": "Roger. We're getting a lot of noise on the high gain in this attitude. How about me going to OMNI at this time?", "classification": "exists_other_file", "sub_class": null, "best_match_file": "as10-tec", "best_match_page": 859, "best_match_score": 99.1, "same_mission": false}, {"source_file": "Q03_a5.json", "claim_id": "c2", "cited_file": "as12-tec", "cited_page": 27, "verifier_why": "no_match_56", "quote": "Okay, Houston. We hit it twice and - Sure looks like we're closing fast enough. I'm going to back back out here and try it again.", "classification": "exists_other_file", "sub_class": null, "best_match_file": "as14-tec", "best_match_page": 27, "best_match_score": 100.0, "same_mission": false}]}, "attribution_check": {"note": "Role verification is set-level (whether the claimed role appears among the speaker codes of matched corpus lines), not exact quote-to-role mapping. Speaker roles and GET times in claim prose are NOT verified by verify_citations.py.", "total_claims_checked": 14, "summary": {"clean": 12, "ocr_repaired": 2, "unreadable": 0, "mismatch": 0}, "claims": [{"question_id": "Q02", "claim_id": "c5", "roles_in_claim": ["CMP"], "gets_in_claim": [], "corpus_speakers_exact": ["CMP"], "corpus_speakers_ocr_repaired": ["CMP"], "corpus_gets_exact": [], "corpus_gets_ocr_repaired": ["O0:03:14:58", "O0:03:16:52", "O0:03:17:52"], "raw_speaker_codes_seen": ["CMP", "CMl°"], "status": "clean", "evidence": [{"file": "as14-tec", "resolved_page": 27, "matched_lines": [{"line": "O0 03 14 58 CMP Okay, Houston. We hit it twice and - Sure looks", "raw_get": "O0 03 14 58", "raw_speaker": "CMP", "canon_speaker": "CMP", "ocr_repaired": true}, {"line": "O0 03 17 52 CMl° Okay, Houston. We backed out a little bit, and that", "raw_get": "O0 03 17 52", "raw_speaker": "CMl°", "canon_speaker": "CMP", "ocr_repaired": true}]}, {"file": "as14-tec", "resolved_page": 27, "matched_lines": [{"line": "back out here and try it again.", "raw_get": null, "raw_speaker": null, "canon_speaker": null, "ocr_repaired": false}, {"line": "O0 03 16 52 CMP Man, we'd better back off here and think about this", "raw_get": "O0 03 16 52", "raw_speaker": "CMP", "canon_speaker": "CMP", "ocr_repaired": true}]}]}, {"question_id": "Q04", "claim_id": "c1", "roles_in_claim": ["CDR", "CMP"], "gets_in_claim": [], "corpus_speakers_exact": ["CDR", "CMP"], "corpus_speakers_ocr_repaired": [], "corpus_gets_exact": ["00:00:01:12"], "corpus_gets_ocr_repaired": ["00:O0:00:39"], "raw_speaker_codes_seen": ["CDR", "CMP"], "status": "clean", "evidence": [{"file": "as12-cm", "resolved_page": 5, "matched_lines": [{"line": "00 O0 00 39 CMP I lost a whole bunch of stuff; I don't know - -", "raw_get": "00 O0 00 39", "raw_speaker": "CMP", "canon_speaker": "CMP", "ocr_repaired": true}]}, {"file": "as12-tec", "resolved_page": 4, "matched_lines": [{"line": "00 00 01 12 CDR I got three fuel cell lights, an ac bus light;", "raw_get": "00 00 01 12", "raw_speaker": "CDR", "canon_speaker": "CDR", "ocr_repaired": false}, {"line": "a fuel cell disconnect, ac bus overload 1 and 2,", "raw_get": null, "raw_speaker": null, "canon_speaker": null, "ocr_repaired": false}]}]}, {"question_id": "Q04", "claim_id": "c2", "roles_in_claim": ["CDR", "CMP"], "gets_in_claim": [], "corpus_speakers_exact": ["CDR", "CMP"], "corpus_speakers_ocr_repaired": ["CMP"], "corpus_gets_exact": [], "corpus_gets_ocr_repaired": ["00:00:O0:50", "00:O0:01:09", "00:O0:O1:02"], "raw_speaker_codes_seen": ["CDR", "CMP", "CMl°"], "status": "clean", "evidence": [{"file": "as12-cm", "resolved_page": 5, "matched_lines": [{"line": "00 00 O0 50 CMP I can't see; there's something wrong.", "raw_get": "00 00 O0 50", "raw_speaker": "CMP", "canon_speaker": "CMP", "ocr_repaired": true}, {"line": "00 O0 01 09 CMl° I can't - There's nothing I can tell is wrong, Pete.", "raw_get": "00 O0 01 09", "raw_speaker": "CMl°", "canon_speaker": "CMP", "ocr_repaired": true}]}, {"file": "as12-tec", "resolved_page": 4, "matched_lines": [{"line": "00 O0 O1 02 CDR Okay, we Just lost the platform, gang. I don't", "raw_get": "00 O0 O1 02", "raw_speaker": "CDR", "canon_speaker": "CDR", "ocr_repaired": true}]}]}, {"question_id": "Q04", "claim_id": "c3", "roles_in_claim": ["CDR"], "gets_in_claim": [], "corpus_speakers_exact": ["CC", "CDR"], "corpus_speakers_ocr_repaired": [], "corpus_gets_exact": [], "corpus_gets_ocr_repaired": ["00:O0:O1:39", "O0:O0:01:36"], "raw_speaker_codes_seen": ["CC", "CDR"], "status": "clean", "evidence": [{"file": "as12-cm", "resolved_page": 6, "matched_lines": [{"line": "00 O0 O1 39 CDR Try FCE to AUXILIARY. What the hell is that?", "raw_get": "00 O0 O1 39", "raw_speaker": "CDR", "canon_speaker": "CDR", "ocr_repaired": true}]}, {"file": "as12-tec", "resolved_page": 4, "matched_lines": [{"line": "O0 O0 01 36 CC Apollo 12, Houston. Try SCE to auxiliary.", "raw_get": "O0 O0 01 36", "raw_speaker": "CC", "canon_speaker": "CC", "ocr_repaired": true}]}]}, {"question_id": "Q04", "claim_id": "c4", "roles_in_claim": ["CMP"], "gets_in_claim": [], "corpus_speakers_exact": ["CC", "CMP"], "corpus_speakers_ocr_repaired": [], "corpus_gets_exact": ["00:00:03:35"], "corpus_gets_ocr_repaired": ["O0:00:02:19"], "raw_speaker_codes_seen": ["CC", "CMP"], "status": "clean", "evidence": [{"file": "as12-tec", "resolved_page": 5, "matched_lines": [{"line": "O0 00 02 19 CC Apollo 12, Houston. Try to reset your fuel", "raw_get": "O0 00 02 19", "raw_speaker": "CC", "canon_speaker": "CC", "ocr_repaired": true}]}, {"file": "as12-cm", "resolved_page": 8, "matched_lines": [{"line": "00 00 03 35 CMP I'll tell you what I think happened. We lost all", "raw_get": "00 00 03 35", "raw_speaker": "CMP", "canon_speaker": "CMP", "ocr_repaired": false}]}]}, {"question_id": "Q04", "claim_id": "c5", "roles_in_claim": ["CDR"], "gets_in_claim": [], "corpus_speakers_exact": ["CDR"], "corpus_speakers_ocr_repaired": [], "corpus_gets_exact": ["00:00:03:17"], "corpus_gets_ocr_repaired": ["O0:O0:04:06"], "raw_speaker_codes_seen": ["CDR"], "status": "clean", "evidence": [{"file": "as12-tec", "resolved_page": 5, "matched_lines": [{"line": "00 00 03 17 CDR Think we need to do a little more all-weather", "raw_get": "00 00 03 17", "raw_speaker": "CDR", "canon_speaker": "CDR", "ocr_repaired": false}]}, {"file": "as12-cm", "resolved_page": 9, "matched_lines": [{"line": "O0 O0 04 06 CDR Hey, that's one of the better SIMs, believe me.", "raw_get": "O0 O0 04 06", "raw_speaker": "CDR", "canon_speaker": "CDR", "ocr_repaired": true}]}]}, {"question_id": "Q04", "claim_id": "c6", "roles_in_claim": ["CDR", "CMP"], "gets_in_claim": [], "corpus_speakers_exact": ["CDR", "CMP"], "corpus_speakers_ocr_repaired": [], "corpus_gets_exact": ["00:00:09:06"], "corpus_gets_ocr_repaired": ["O0:O0:1_:17", "O0:O0:1_:27"], "raw_speaker_codes_seen": ["CDR", "CMP"], "status": "clean", "evidence": [{"file": "as12-cm", "resolved_page": 14, "matched_lines": [{"line": "00 00 09 06 CMP Something took care of those panels, I'll say that", "raw_get": "00 00 09 06", "raw_speaker": "CMP", "canon_speaker": "CMP", "ocr_repaired": false}]}, {"file": "as12-tec", "resolved_page": 9, "matched_lines": [{"line": "O0 O0 1_ 17 CDR Okay. And then what do you want us to do, reset", "raw_get": "O0 O0 1_ 17", "raw_speaker": "CDR", "canon_speaker": "CDR", "ocr_repaired": true}, {"line": "O0 O0 1_ 27 CDR Okay. What do you all figure - I think we got", "raw_get": "O0 O0 1_ 27", "raw_speaker": "CDR", "canon_speaker": "CDR", "ocr_repaired": true}]}]}, {"question_id": "Q05", "claim_id": "c1", "roles_in_claim": ["CDR", "CMP"], "gets_in_claim": ["00:00:38:46", "00:00:39:04"], "corpus_speakers_exact": ["CC", "CDR", "CMP"], "corpus_speakers_ocr_repaired": [], "corpus_gets_exact": ["00:00:39:04", "00:00:39:10"], "corpus_gets_ocr_repaired": ["00:00:B8:46"], "raw_speaker_codes_seen": ["CC", "CDR", "CMP"], "status": "ocr_repaired", "evidence": [{"file": "as11-cm", "resolved_page": 7, "matched_lines": [{"line": "00 00 B8 46 CMP OPTICS ZERO is OFF. I'mgoing to Jettison the", "raw_get": "00 00 B8 46", "raw_speaker": "CMP", "canon_speaker": "CMP", "ocr_repaired": true}]}, {"file": "as11-tec", "resolved_page": 7, "matched_lines": [{"line": "00 00 39 04 CDR Houston, Apollo 11. Read you on VHF t Simplex.", "raw_get": "00 00 39 04", "raw_speaker": "CDR", "canon_speaker": "CDR", "ocr_repaired": false}, {"line": "00 00 39 10 CC Roger, 11. This is Houston. We're reading you", "raw_get": "00 00 39 10", "raw_speaker": "CC", "canon_speaker": "CC", "ocr_repaired": false}]}]}, {"question_id": "Q05", "claim_id": "c2", "roles_in_claim": ["CMP"], "gets_in_claim": ["00:00:39:40", "00:00:39:10"], "corpus_speakers_exact": ["CC", "CMP"], "corpus_speakers_ocr_repaired": [], "corpus_gets_exact": ["00:00:39:10"], "corpus_gets_ocr_repaired": ["O0:00:39:40"], "raw_speaker_codes_seen": ["CC", "CMP"], "status": "ocr_repaired", "evidence": [{"file": "as11-cm", "resolved_page": 8, "matched_lines": [{"line": "O0 00 39 40 CMP I Jettisoned the optics; I hope they went. Did", "raw_get": "O0 00 39 40", "raw_speaker": "CMP", "canon_speaker": "CMP", "ocr_repaired": true}]}, {"file": "as11-tec", "resolved_page": 7, "matched_lines": [{"line": "00 00 39 10 CC Roger, 11. This is Houston. We're reading you", "raw_get": "00 00 39 10", "raw_speaker": "CC", "canon_speaker": "CC", "ocr_repaired": false}]}]}, {"question_id": "Q05", "claim_id": "c3", "roles_in_claim": ["CMP"], "gets_in_claim": ["00:00:39:55", "00:00:39:10"], "corpus_speakers_exact": ["CC", "CMP"], "corpus_speakers_ocr_repaired": [], "corpus_gets_exact": ["00:00:39:10", "00:00:39:55"], "corpus_gets_ocr_repaired": [], "raw_speaker_codes_seen": ["CC", "CMP"], "status": "clean", "evidence": [{"file": "as11-cm", "resolved_page": 8, "matched_lines": [{"line": "00 00 39 55 CMP Can't really tell here. I think I'm seeing the", "raw_get": "00 00 39 55", "raw_speaker": "CMP", "canon_speaker": "CMP", "ocr_repaired": false}]}, {"file": "as11-tec", "resolved_page": 7, "matched_lines": [{"line": "00 00 39 10 CC Roger, 11. This is Houston. We're reading you", "raw_get": "00 00 39 10", "raw_speaker": "CC", "canon_speaker": "CC", "ocr_repaired": false}]}]}, {"question_id": "Q06", "claim_id": "c1", "roles_in_claim": ["CDR", "LMP"], "gets_in_claim": [], "corpus_speakers_exact": ["CDR", "LMP"], "corpus_speakers_ocr_repaired": [], "corpus_gets_exact": ["02:07:55:35", "02:07:58:25"], "corpus_gets_ocr_repaired": ["_:_:02:07"], "raw_speaker_codes_seen": ["55", "CDR", "LMP"], "status": "clean", "evidence": [{"file": "as13-tec", "resolved_page": 167, "matched_lines": [{"line": "_ _ 02 07 55 20 CDR I believe we've had a problem here.", "raw_get": "_ _ 02 07", "raw_speaker": "55", "canon_speaker": null, "ocr_repaired": true}, {"line": "02 07 55 35 CDR Houston, we've had a problem. We've had a", "raw_get": "02 07 55 35", "raw_speaker": "CDR", "canon_speaker": "CDR", "ocr_repaired": false}, {"line": "And as I recall, MAIN B was the one that had had", "raw_get": null, "raw_speaker": null, "canon_speaker": null, "ocr_repaired": false}]}, {"file": "as13-tec", "resolved_page": 168, "matched_lines": [{"line": "02 07 58 25 LMP Yes. We got a MAIN BUS A UNDERVOLT now, too,", "raw_get": "02 07 58 25", "raw_speaker": "LMP", "canon_speaker": "LMP", "ocr_repaired": false}]}]}, {"question_id": "Q06", "claim_id": "c2", "roles_in_claim": ["CDR", "LMP"], "gets_in_claim": [], "corpus_speakers_exact": ["CDR", "LMP"], "corpus_speakers_ocr_repaired": [], "corpus_gets_exact": ["02:07:57:30"], "corpus_gets_ocr_repaired": ["02:07:56:l0", "and:we:had:a"], "raw_speaker_codes_seen": ["CDR", "LMP", "PGNCS"], "status": "clean", "evidence": [{"file": "as13-tec", "resolved_page": 167, "matched_lines": [{"line": "02 07 56 l0 LMP Okay. Right now, Houston, the voltage is - is", "raw_get": "02 07 56 l0", "raw_speaker": "LMP", "canon_speaker": "LMP", "ocr_repaired": true}]}, {"file": "as13-tec", "resolved_page": 168, "matched_lines": [{"line": "02 07 57 30 CDR And, Houston, we had a RESTART on our computer", "raw_get": "02 07 57 30", "raw_speaker": "CDR", "canon_speaker": "CDR", "ocr_repaired": false}, {"line": "and we had a PGNCS light and the RESTART RESF.£.", "raw_get": "and we had a", "raw_speaker": "PGNCS", "canon_speaker": null, "ocr_repaired": true}]}]}, {"question_id": "Q06", "claim_id": "c4", "roles_in_claim": ["LMP"], "gets_in_claim": [], "corpus_speakers_exact": ["CC", "LMP"], "corpus_speakers_ocr_repaired": [], "corpus_gets_exact": ["02:08:00:35", "02:08:00:53"], "corpus_gets_ocr_repaired": [], "raw_speaker_codes_seen": ["CC", "LMP"], "status": "clean", "evidence": [{"file": "as13-tec", "resolved_page": 168, "matched_lines": [{"line": "02 08 00 35 CC 13, Houston. We'd like you to attempt to recon-", "raw_get": "02 08 00 35", "raw_speaker": "CC", "canon_speaker": "CC", "ocr_repaired": false}]}, {"file": "as13-tec", "resolved_page": 168, "matched_lines": [{"line": "02 08 00 53 LMP Okay, Houston. I'm showing - I tried to reset", "raw_get": "02 08 00 53", "raw_speaker": "LMP", "canon_speaker": "LMP", "ocr_repaired": false}]}]}, {"question_id": "Q07", "claim_id": "c6", "roles_in_claim": ["LMP"], "gets_in_claim": [], "corpus_speakers_exact": ["CC", "LMP"], "corpus_speakers_ocr_repaired": [], "corpus_gets_exact": ["04:09:46:23", "04:09:46:51"], "corpus_gets_ocr_repaired": [], "raw_speaker_codes_seen": ["CC", "LMP-LM"], "status": "clean", "evidence": [{"file": "as14-tec", "resolved_page": 355, "matched_lines": [{"line": "04 09 46 23 CC Roger, Kitty Hawk. And, while we've got that dis-", "raw_get": "04 09 46 23", "raw_speaker": "CC", "canon_speaker": "CC", "ocr_repaired": false}]}, {"file": "as14-tec", "resolved_page": 355, "matched_lines": [{"line": "04 09 46 51 LMP-LM Yes, Houston, it just changed while I was tapping", "raw_get": "04 09 46 51", "raw_speaker": "LMP-LM", "canon_speaker": "LMP", "ocr_repaired": false}]}]}]}, "rows": [{"q": "Q01", "topic": "Apollo 11 1202/1201 Alarms", "attempts_label": "1 (v3)", "b3_status": "3/3 PASS", "b2_status": "3/3 PASS", "b3_tokens": 3380812, "b3_latency": 386.383, "b2_tokens": 137932, "b2_k": 290, "b2_latency": 285.145, "win_cat": "b3", "outcome_label": "B3 more complete (1202+1201 vs 500+1201)"}, {"q": "Q02", "topic": "Earliest Anomaly per Mission", "attempts_label": "4 (a1–a4)", "b3_status": "5/6 FAIL", "b2_status": "6/6 PASS", "b3_tokens": 3380886, "b3_latency": 493.626, "b2_tokens": 134756, "b2_k": 258, "b2_latency": 389.014, "win_cat": "b3", "outcome_label": "B3 stronger (4/6 contradict B2)"}, {"q": "Q03", "topic": "Cross-Mission Recurrence", "attempts_label": "5 (a1–a5)", "b3_status": "3/3 PASS", "b2_status": "6/6 PASS", "b3_tokens": 3380891, "b3_latency": 1212.409, "b2_tokens": 128389, "b2_k": 242, "b2_latency": 179.462, "win_cat": "b2", "outcome_label": "B2 won"}, {"q": "Q04", "topic": "Apollo 12 Lightning Strike", "attempts_label": "1", "b3_status": "6/6 PASS", "b2_status": "6/6 PASS", "b3_tokens": 3380895, "b3_latency": 658.489, "b2_tokens": 135629, "b2_k": 263, "b2_latency": 467.478, "win_cat": "b3", "outcome_label": "B3 stronger (live launch vs debrief)"}, {"q": "Q05", "topic": "Apollo 11 Canary/Tananarive", "attempts_label": "1", "b3_status": "3/3 PASS", "b2_status": "3/3 PASS", "b3_tokens": 3380878, "b3_latency": 668.197, "b2_tokens": 136709, "b2_k": 264, "b2_latency": 347.562, "win_cat": "tie", "outcome_label": "Tie"}, {"q": "Q06", "topic": "Apollo 13 First Problem Report", "attempts_label": "1", "b3_status": "4/4 PASS", "b2_status": "3/3 PASS", "b3_tokens": 3380877, "b3_latency": 359.617, "b2_tokens": 139373, "b2_k": 282, "b2_latency": 85.096, "win_cat": "b3", "outcome_label": "B3 stronger (p.167–168 vs p.354 CO2)"}, {"q": "Q07", "topic": "Apollo 14 Docking & Abort Bit", "attempts_label": "1", "b3_status": "9/9 PASS", "b2_status": "9/9 PASS", "b3_tokens": 3380875, "b3_latency": 610.783, "b2_tokens": 138418, "b2_k": 286, "b2_latency": 276.665, "win_cat": "tie", "outcome_label": "Tie"}, {"q": "Q08", "topic": "Apollo 12 Surface Comparison", "attempts_label": "2 (a1–a2)", "b3_status": "FAIL (abst)", "b2_status": "2/2 PASS", "b3_tokens": 3380883, "b3_latency": 726.355, "b2_tokens": 135100, "b2_k": 283, "b2_latency": 91.668, "win_cat": "b2", "outcome_label": "B2 won"}, {"q": "Q09", "topic": "Apollo 17 Control (Not in Corpus)", "attempts_label": "1", "b3_status": "PASS (abst)", "b2_status": "PASS (abst)", "b3_tokens": 3380885, "b3_latency": 91.036, "b2_tokens": 141375, "b2_k": 272, "b2_latency": 16.087, "win_cat": "tie", "outcome_label": "Tie (both abstained)"}, {"q": "Q10", "topic": "Apollo 11 GO for Staging", "attempts_label": "1", "b3_status": "1/1 PASS", "b2_status": "1/1 PASS", "b3_tokens": 3380876, "b3_latency": 125.185, "b2_tokens": 140273, "b2_k": 306, "b2_latency": 86.13, "win_cat": "tie", "outcome_label": "Tie"}], "attempt_histories": {"Q02": {"a1": "5/6", "a2": "5/6", "a3": "5/6", "a4": "4/6"}, "Q03": {"a1": "2/4", "a2": "3/3", "a3": "3/4", "a4": "1/4", "a5": "2/4"}}, "b3_lat_min": 91.036, "b3_lat_max": 1212.409, "b2_lat_min": 16.087, "b2_lat_max": 467.478, "q02_b3_missions": {"Apollo 10": {"claim_id": "c1", "passed": false, "text": "Apollo 10: the earliest explicit loss was the ISS, with the number-1 ball drifting; the crew asked G&C to work out how to recapture it.", "pages": "as10-tec p.5", "quotes": ["The only thing we've lost now is the ISS. That number 1 ball is Just drifting all over the place, and we'll have to catch it later.", "We'd like to have the G&C guys think about how we're going to get that thing, because it's Just drifting, Just floating."]}, "Apollo 11": {"claim_id": "c2", "passed": true, "text": "Apollo 11: the first reported spacecraft caution was a CRYO PRESS light during LM operations; Houston had the crew turn on the 02 fans manually and keep the 02 heaters in AUTOMATIC.", "pages": "as11-tec p.26", "quotes": ["Houston, we are S[P. We have a CRYO PRESS light.", "Roger, 11. We reconmend you turn the 02 fans on manually and ensure that the 02 heaters are in the AUTOMATIC position."]}, "Apollo 12": {"claim_id": "c3", "passed": true, "text": "Apollo 12: the first anomaly was the launch-time electrical collapse that dropped the platform; the crew suspected a lightning strike.", "pages": "as12-tec p.4, as12-tec p.5", "quotes": ["Yes. Okay. We Just lost the platform, gang. I don't know what happened here; we had everything in the world drop out.", "Okay. Now we'll straighten out our problems here. I don't know what happened; I'm not sure we didn't get hit by lightning."]}, "Apollo 13": {"claim_id": "c4", "passed": true, "text": "Apollo 13: the first notable launch anomaly was the early inboard engine cutoff; Houston said it did not yet know why the inboard went out early but that the other engines and the crew were GO.", "pages": "as13-tec p.10", "quotes": ["And, Houston, what's the story on engine 5?", "Jim, Houston. We don't have the story on why the inboard out was early, but the other engines are GO and you are GO."]}, "Apollo 14": {"claim_id": "c5", "passed": true, "text": "Apollo 14: the first significant anomaly was the failed LM docking capture; the CMP backed out after two contacts and then called for a rethink.", "pages": "as14-tec p.27", "quotes": ["Okay, Houston. We hit it twice and - Sure looks like we're closing fast enough. I'm going to back back out here and try it again.", "Man, we'd better back off here and think about this one, Houston."]}, "Apollo 15": {"claim_id": "c6", "passed": true, "text": "Apollo 15: the first reported spacecraft anomaly after docking was an unexpected SPS THRUST light on the EMS; Houston responded by having the crew pull both SPS pilot-valve circuit breakers.", "pages": "as15-tec p.27", "quotes": ["Okay; that all went fairly nominally, and the only different thing we've noticed is the SPS THRUST light on the EMS is now on. And we don't know when it came on; somewhere in the process here.", "15, Houston. We'd like you to pull both SPS PILOT VALVE circuit breakers on panel 8,"]}}, "q02_b2_missions": {"Apollo 10": {"claim_id": "c1", "passed": true, "text": "Apollo 10's earliest explicit problem mention in the supplied excerpts is the water-system air and bubble report.", "pages": "as10-tec p.189", "quotes": ["There was lots of air in it on the initial lervicing, and it's continued just to get", "the little 'hand-held centrifu6e, all it does is slink the big bubbles to the bottom."]}, "Apollo 11": {"claim_id": "c2", "passed": true, "text": "Apollo 11's earliest explicit anomaly mention in the supplied excerpts is the large middle-gimbal angle.", "pages": "as11-tec p.36", "quotes": ["We see your middle gimbal angle getting pretty big.", "Well, it was, Charlie, but in going from one AUTO maneuver to another, we took over control and have gone around gimbal lock; and we're about to give control back to the DAP."]}, "Apollo 12": {"claim_id": "c3", "passed": true, "text": "Apollo 12's earliest explicit problem mention in the supplied excerpts is the mission-event-timer trouble.", "pages": "as12-tec p.40", "quotes": ["We're having all kinds of time %rith this - trouble with this mission timer; we've had to reset that thing twice already.", "So, we keep get%lng our little pitch fork, and I Just think that we're going to have a lot of trouble with it"]}, "Apollo 13": {"claim_id": "c4", "passed": true, "text": "Apollo 13's earliest explicit problem mention in the supplied excerpts is the early inboard cutoff and engine problem.", "pages": "as13-tec p.12", "quotes": ["we don't have too much of a handle on why the inboard cut off early", "it apparently was an engine problem and not a switch-select function."]}, "Apollo 14": {"claim_id": "c5", "passed": true, "text": "Apollo 14's earliest explicit problem mention in the supplied excerpts is the weak or unreadable CDR microphone.", "pages": "as14-tec p.92", "quotes": ["Al, this is Houston. You're very very weak. Would you repeat?", "Roger, Al. For some reason, you're not nearly as readable as Ed is, and it sounds like - well, I guess I can't really say what the problem is there on - on your mike."]}, "Apollo 15": {"claim_id": "c6", "passed": true, "text": "Apollo 15's earliest explicit problem mention in the supplied excerpts is the short in the DELTA-V THRUST A switch.", "pages": "as15-tec p.60", "quotes": ["we're interested in finding out exactly where in your DELTA-V THRUST A switch the short see_s to be.", "And we're - all of us down here are convinced that it's either in that switch or physically very near that switch."]}}, "q04_ranges": {"b3_cm": "p.5–14", "b3_tec": "p.4–9", "b2_cm": "p.28–31", "b2_tec": "p.899–902"}, "q04_b3_quotes": ["I lost a whole bunch of stuff; I don't know - -", "I can't - There's nothing I can tell is wrong, Pete.", "Try FCE to AUXILIARY. What the hell is that?"], "q04_b2_quotes": ["A tentative analysis shows that the Apollo 12 was struck twice by lightning during lift-off.", "Oh, yes. They indicated barber - all - all six of them were barber poled; and FUEL CELL l, 2, 3 lisht were on, and AC BUS i and 2 light were on"], "q06_b3_quotes": ["Houston, we've had a problem. We've had a MAIN B BUS UNDERVOLT.", "Okay. Right now, Houston, the voltage is - is looking good. And we had a pretty large bang associated with the CAUTION AND WARNING there.", "Okay, Houston. I'm showing - I tried to reset and fuel cell 1 and 3 are both showing gray flags, but they are both showing zip on the flows."], "q06_b2_quotes": ["Ail right. C02. Our (!02 value is getting high. We had a DPS ECS light and a blinking component light.", "Okay. Did you hear what I just said about the ECS light and the blinking C02 component light?"]};
+let normView = false;
+
+function esc(s) {
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+function fmtQuote(q) {
+  if (!normView) return esc(q);
+  return esc(String(q).replace(/\s+/g, " ").trim());
+}
+function pct(a, b) { return b ? (100 * a / b).toFixed(1) + "%" : "0.0%"; }
+
+const b3r1 = DATA.b3_run1_summary;
+const b3f = DATA.b3_final_summary;
+const b2s = DATA.b2_summary;
+const dc = DATA.failure_diagnosis.class_counts || {};
+const om = DATA.failure_diagnosis.exists_other_file_breakdown || {};
+const b2Failed = b2s.citations - b2s.citations_quote_found;
+
+document.getElementById("hdr-badge").textContent =
+  `SubQ Savant 1.4 · ${DATA.sanity_check.total_markers.toLocaleString()} PDF Pages · 9 Transcripts`;
+
+document.getElementById("kpi-grid").innerHTML = `
+  <div class="kpi"><div class="kpi-label">Claims Passed (B3 vs B2)</div>
+    <div class="kpi-val"><span class="c-cyan">${pct(b3f.claims_passed, b3f.claims)}</span> <span style="font-size:15px;color:var(--muted)">vs</span> <span class="c-amber">${pct(b2s.claims_passed, b2s.claims)}</span></div>
+    <div class="kpi-sub">B3: ${b3f.claims_passed}/${b3f.claims} final (${b3r1.claims_passed}/${b3r1.claims} = ${pct(b3r1.claims_passed, b3r1.claims)} Run 1) · B2: ${b2s.claims_passed}/${b2s.claims}</div></div>
+  <div class="kpi"><div class="kpi-label">Answers Passed</div>
+    <div class="kpi-val"><span class="c-cyan">${b3f.answers_passed}/${b3f.answers}</span> <span style="font-size:15px;color:var(--muted)">vs</span> <span class="c-amber">${b2s.answers_passed}/${b2s.answers}</span></div>
+    <div class="kpi-sub">B3 Run 1: ${b3r1.answers_passed}/${b3r1.answers} · B2 won Q03 &amp; Q08</div></div>
+  <div class="kpi"><div class="kpi-label">Model Page Exact</div>
+    <div class="kpi-val"><span class="c-cyan">${pct(b3f.model_page_exact, b3f.citations_quote_found)}</span> <span style="font-size:15px;color:var(--muted)">vs</span> <span class="c-amber">${pct(b2s.model_page_exact, b2s.citations_quote_found)}</span></div>
+    <div class="kpi-sub">B3: ${b3f.model_page_exact}/${b3f.citations_quote_found} exact · B2: ${b2s.model_page_exact}/${b2s.citations_quote_found} · Final uses resolved page</div></div>
+  <div class="kpi"><div class="kpi-label">Latency Range (Final)</div>
+    <div class="kpi-val c-cyan">${DATA.b3_lat_min.toFixed(0)}–${DATA.b3_lat_max.toFixed(0)}s</div>
+    <div class="kpi-sub">B2 latency: ${DATA.b2_lat_min.toFixed(0)}–${DATA.b2_lat_max.toFixed(0)}s</div></div>
+`;
+
+document.getElementById("failure-mode-banner").innerHTML = `
+  <strong class="c-red">Main B3 failure mode:</strong> All <strong>${dc.exists_other_file || 0}/${DATA.failure_diagnosis.total_failed_citations}</strong> failed B3 citations were real corpus text <strong>misattributed</strong> to the wrong file (<strong>${om.same_mission || 0}</strong> same mission, <strong>${om.different_mission || 0}</strong> different mission). Example: in <code>Q02 a2 c1</code>, the <em>"ISS / number 1 ball"</em> quote claimed as Apollo 10 actually comes from Apollo 12 (<code>as12-tec p.6</code>). By contrast, B2 had <strong>${b2Failed}</strong> failed citations out of <strong>${b2s.citations}</strong>.
+`;
+
+let activeTab = "q02";
+function renderSpotlight() {
+  const el = document.getElementById("spotlight-body");
+  if (activeTab === "q02") {
+    const missions = ["Apollo 10","Apollo 11","Apollo 12","Apollo 13","Apollo 14","Apollo 15"];
+    el.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <h3 style="margin:0;">Q02: B3's Verified Quotes Contradict B2's Earliest-Anomaly Claims for 4 of 6 Missions</h3>
+        <span class="pill pill-win">B3 Stronger</span>
+      </div>
+      <p style="color:var(--muted);font-size:13.5px;">B2 hedged with <em>"Using only the supplied excerpts"</em>, likely because BM25 missed earlier mission pages. Apollo 10 B3 failed verification and is excluded (misattributed from Apollo 12).</p>
+      <div class="mission-row hdr"><div>Mission</div><div>B3 Final (answers/B3/Q02.json)</div><div>B2 (answers/B2/Q02.json)</div></div>
+      ${missions.map(m => {
+        const b3m = DATA.q02_b3_missions[m];
+        const b2m = DATA.q02_b2_missions[m];
+        const b3cls = b3m.passed ? "c-green" : "c-red";
+        return `<div class="mission-row">
+          <div><strong>${m}</strong></div>
+          <div><div class="${b3cls} mono">${esc(b3m.pages)} ${b3m.passed ? "PASS" : "FAIL (excluded)"}</div>
+               <div style="font-size:12.5px;">${esc(b3m.text)}</div>
+               <div class="quote">${fmtQuote(b3m.quotes[0] || "")}</div></div>
+          <div><div class="mono c-amber">${esc(b2m.pages)} PASS</div>
+               <div style="font-size:12.5px;">${esc(b2m.text)}</div>
+               <div class="quote b2q">${fmtQuote(b2m.quotes[0] || "")}</div></div>
+        </div>`;
+      }).join("")}`;
+  } else if (activeTab === "q06") {
+    el.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <h3 style="margin:0;">Q06: Apollo 13 First Problem Report, Initial Bus Undervolt vs. Later CO2 Discussion</h3>
+        <span class="pill pill-win">B3 Stronger</span>
+      </div>
+      <div class="compare-grid">
+        <div class="arm-box b3"><div class="arm-head"><span class="c-cyan">B3 Final (4/4 Passed)</span><span class="mono">as13-tec p.167–168</span></div>
+          ${DATA.q06_b3_quotes.map(q => `<div class="quote">${fmtQuote(q)}</div>`).join("")}
+        </div>
+        <div class="arm-box b2"><div class="arm-head"><span class="c-amber">B2 BM25 RAG (3/3 Quote-Verified)</span><span class="mono">as13-tec p.354</span></div>
+          ${DATA.q06_b2_quotes.map(q => `<div class="quote b2q">${fmtQuote(q)}</div>`).join("")}
+        </div>
+      </div>`;
+  } else if (activeTab === "q04") {
+    el.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <h3 style="margin:0;">Q04: Apollo 12 Lightning Strike, Launch Moment vs. Post-Flight Debrief</h3>
+        <span class="pill pill-win">B3 Stronger</span>
+      </div>
+      <div class="compare-grid">
+        <div class="arm-box b3"><div class="arm-head"><span class="c-cyan">B3 Final (6/6 Passed)</span><span class="mono">cm ${DATA.q04_ranges.b3_cm} · tec ${DATA.q04_ranges.b3_tec}</span></div>
+          ${DATA.q04_b3_quotes.map(q => `<div class="quote">${fmtQuote(q)}</div>`).join("")}
+        </div>
+        <div class="arm-box b2"><div class="arm-head"><span class="c-amber">B2 BM25 RAG (6/6 Passed)</span><span class="mono">cm ${DATA.q04_ranges.b2_cm} · tec ${DATA.q04_ranges.b2_tec}</span></div>
+          ${DATA.q04_b2_quotes.map(q => `<div class="quote b2q">${fmtQuote(q)}</div>`).join("")}
+        </div>
+      </div>`;
+  } else {
+    el.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <h3 style="margin:0;">Honest Losses: Where B2 Won (Q03, Q08) &amp; Attempt Histories</h3>
+        <span class="pill pill-b2">B2 Won Q03 &amp; Q08</span>
+      </div>
+      <ul style="font-size:13.5px;padding-left:18px;">
+        <li><strong>Q03 (5 attempts):</strong> ${Object.entries(DATA.attempt_histories.Q03).map(([k,v]) => `<code>${k}</code>: ${v}`).join(", ")}. Only <code>a2</code> passed 100% (3/3), but fell short of the 4-claim target.</li>
+        <li><strong>Q02 (4 attempts):</strong> ${Object.entries(DATA.attempt_histories.Q02).map(([k,v]) => `<code>${k}</code>: ${v}`).join(", ")}. If no attempt passes 100%, the first retry (<code>a2</code>), chosen before <code>a3</code> and <code>a4</code> were run, is retained.</li>
+        <li><strong>Q08 (2 attempts):</strong> B3 abstained twice (<code>unexpected not_found</code>). B2 passed 2/2 on minor wording diffs.</li>
+      </ul>`;
+  }
+}
+renderSpotlight();
+document.querySelectorAll("#spotlight-tabs .tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#spotlight-tabs .tab-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    activeTab = btn.dataset.tab;
+    renderSpotlight();
+  });
+});
+document.getElementById("ocr-toggle-btn").addEventListener("click", (e) => {
+  normView = !normView;
+  e.target.textContent = normView
+    ? "Quotes: Whitespace-normalized view · Click for Raw OCR"
+    : "Quotes: Raw OCR (Exact JSON) · Click for Whitespace-normalized view";
+  renderSpotlight();
+});
+
+function renderMatrix(filter) {
+  document.getElementById("matrix-body").innerHTML = DATA.rows.filter(r => filter === "all" || r.win_cat === filter).map(r => {
+    const cls = r.win_cat === "b3" ? "pill-win" : r.win_cat === "b2" ? "pill-b2" : "pill-tie";
+    return `<tr>
+      <td class="mono"><strong>${r.q}</strong></td><td>${esc(r.topic)}</td><td class="mono">${esc(r.attempts_label)}</td>
+      <td class="mono">${esc(r.b3_status)}</td><td class="mono">${esc(r.b2_status)}</td>
+      <td class="mono">${r.b3_tokens.toLocaleString()} / ${r.b3_latency.toFixed(1)}s</td>
+      <td class="mono">${r.b2_tokens.toLocaleString()} (k=${r.b2_k}) / ${r.b2_latency.toFixed(1)}s</td>
+      <td><span class="pill ${cls}">${esc(r.outcome_label)}</span></td>
+    </tr>`;
+  }).join("");
+}
+renderMatrix("all");
+document.querySelectorAll("#matrix-filters .tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#matrix-filters .tab-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderMatrix(btn.dataset.filter);
+  });
+});
+
+const allDiag = DATA.failure_diagnosis.items || [];
+document.getElementById("diag-card").innerHTML = `
+  <div class="arm-head"><span class="c-red">All ${allDiag.length} Failed B3 Citations (Searched All 9 Files)</span></div>
+  <p style="font-size:12.5px;color:var(--muted);margin-top:0;"><code>exists_other_file</code>: <strong>${dc.exists_other_file || 0}</strong> (${om.same_mission || 0} same mission, ${om.different_mission || 0} different mission) · B2: <strong>${b2Failed}/${b2s.citations}</strong> failed.</p>
+  <div style="max-height:240px;overflow-y:auto;">
+    <table><thead><tr><th>Attempt</th><th>Cited</th><th>Found In</th><th>Mission</th></tr></thead>
+    <tbody>${allDiag.map(i => `<tr>
+      <td class="mono">${esc(i.source_file)} ${esc(i.claim_id)}</td>
+      <td class="mono">${esc(i.cited_file)} p.${i.cited_page}</td>
+      <td class="mono">${esc(i.best_match_file)} p.${i.best_match_page}</td>
+      <td class="mono">${i.same_mission === true ? "same" : i.same_mission === false ? "<span class='c-red'>diff</span>" : "-"}</td>
+    </tr>`).join("")}</tbody></table>
+  </div>`;
+
+const as = DATA.attribution_check.summary || {};
+document.getElementById("attr-card").innerHTML = `
+  <div class="arm-head"><span class="c-cyan">Attribution Audit (${DATA.attribution_check.total_claims_checked || DATA.attribution_check.claims.length} Final B3 Claims)</span></div>
+  <p style="font-size:12.5px;color:var(--muted);margin-top:0;">Set-level check only (not verified by <code>verify_citations.py</code>; <code>Q02 c5</code> &amp; <code>Q04 c2</code> are <code>clean</code> via another clean <code>CMP</code> line despite <code>CMl°</code> on the quote line): <strong>${as.clean || 0}</strong> clean, <strong>${as.ocr_repaired || 0}</strong> ocr_repaired, <strong>${as.unreadable || 0}</strong> unreadable, <strong>${as.mismatch || 0}</strong> mismatch.</p>
+  <div style="max-height:220px;overflow-y:auto;">
+    <table><thead><tr><th>Claim</th><th>Roles/GET</th><th>Status</th></tr></thead>
+    <tbody>${DATA.attribution_check.claims.map(c => `<tr>
+      <td class="mono">${c.question_id} ${c.claim_id}</td>
+      <td class="mono">${esc([...(c.roles_in_claim||[]), ...(c.gets_in_claim||[])].join(", "))}</td>
+      <td class="mono">${esc(c.status)}</td>
+    </tr>`).join("")}</tbody></table>
+  </div>`;
+</script>
+</body>
+</html>

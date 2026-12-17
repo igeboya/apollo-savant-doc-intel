@@ -1,0 +1,121 @@
+{
+  "question_id": "Q02",
+  "answer": "Earliest documented anomalies: Apollo 10 - evaporator high outlet temperature and off-scale-low steam pressure at 00:12:20; Apollo 11 - LM cabin pressure about 4.4 instead of 5 at 00:03:43:50; Apollo 12 - multiple bus/fuel-cell dropouts at launch, first reported at 00:00:00:39; Apollo 13 - early inboard engine cutoff, discussed at 00:00:06:14; Apollo 14 - failed docking capture at 00:03:14:58; Apollo 15 - Quad Delta propellant isolation valves barber-poled at about 00:01:30.",
+  "not_found": false,
+  "claims": [
+    {
+      "id": "c1",
+      "text": "Apollo 10: the earliest clear problem call is the CMP's report at 00:12:20 of a high evaporator outlet temperature and off-scale-low steam pressure.",
+      "type": "single",
+      "citations": [
+        {
+          "file": "as10-tec",
+          "marker": "[as10-tec p.9]",
+          "page": 9,
+          "quote": "And, Charlie, have them take a look at our evaporator. We're reading a high outlet temperature and OFF-SCALF. LOW on the steam pressure right no=."
+        },
+        {
+          "file": "as10-tec",
+          "marker": "[as10-tec p.9]",
+          "page": 9,
+          "quote": "On the evaporator, we'd like for you to close the PRIMARY BACK PRESSURE valve , and activate the SECONDARY LOOP."
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "text": "Apollo 11: at 00:03:43:50 the CMP reported the LM cabin pressure was running about 4.4 instead of the expected 5.",
+      "type": "single",
+      "citations": [
+        {
+          "file": "as11-tec",
+          "marker": "[as11-tec p.23]",
+          "page": 23,
+          "quote": "And we're down to step 13, where we're waiting for the cabin pressure to be 5, or it should be roughly 5, before we turn the REPRESS package 02 valve to FILL. Instead of 5, we're running abcut 4.4."
+        },
+        {
+          "file": "as11-tec",
+          "marker": "[as11-tec p.24]",
+          "page": 24,
+          "quote": "And you want to know if you can go ahead and use additional oxygen to bring the command module up to 5.0 and continue the equalization?"
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "text": "Apollo 12: at 00:00:00:39 the CMP reported losing a whole bunch of stuff, followed by the CDR's report of a whole bunch of buses dropping out.",
+      "type": "single",
+      "citations": [
+        {
+          "file": "as12-tec",
+          "marker": "[as12-tec p.4]",
+          "page": 4,
+          "quote": "I lost a whole bunch of stuff; I don't know - -"
+        },
+        {
+          "file": "as12-tec",
+          "marker": "[as12-tec p.4]",
+          "page": 4,
+          "quote": "We had a whole bunch of buses drop out."
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "text": "Apollo 13: at 00:00:06:14 Houston reported that the inboard engine had cut off early.",
+      "type": "single",
+      "citations": [
+        {
+          "file": "as13-tec",
+          "marker": "[as13-tec p.3]",
+          "page": 3,
+          "quote": "Jim, Houston. We don't have the story on why the inboard out was early, but the other engines are GO and you are GO."
+        },
+        {
+          "file": "as13-tec",
+          "marker": "[as13-tec p.6]",
+          "page": 6,
+          "quote": "we don't have too much of a handle on why the inboard cut off early except that it apparently was an engine problem and not a switch-select function."
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "text": "Apollo 14: at 00:03:14:58 the CMP reported two failed docking attempts and backed out to try again.",
+      "type": "single",
+      "citations": [
+        {
+          "file": "as14-tec",
+          "marker": "[as14-tec p.27]",
+          "page": 27,
+          "quote": "Okay, Houston. We hit it twice and - Sure looks like we're closing fast enough. I'm going to back back out here and try it again."
+        },
+        {
+          "file": "as14-tec",
+          "marker": "[as14-tec p.27]",
+          "page": 27,
+          "quote": "Man, we'd better back off here and think about this one, Houston."
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "text": "Apollo 15: at about 00:01:30 the CDR reported the primary and secondary propellant isolation valves on Quad Delta were barber-poled.",
+      "type": "single",
+      "citations": [
+        {
+          "file": "as15-tec",
+          "marker": "[as15-tec p.8]",
+          "page": 8,
+          "quote": "At about an hour, we noticed that the primary and secondary propellant isolation valves on QUAD Delta were barber pole."
+        },
+        {
+          "file": "as15-tec",
+          "marker": "[as15-tec p.8]",
+          "page": 8,
+          "quote": "We're wondering if you happened to just notice them - barber pole at 1 hour, or did you notice them close at 1 hour?"
+        }
+      ]
+    }
+  ]
+}

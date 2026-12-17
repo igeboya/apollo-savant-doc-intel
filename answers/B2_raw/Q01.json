@@ -1,0 +1,23 @@
+{
+  "ok": true,
+  "status_code": 200,
+  "latency_sec": 285.145,
+  "ttft_sec": 5.7,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 137932,
+    "completion_tokens": 18374,
+    "total_tokens": 156306,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 17716
+    }
+  },
+  "content": "{\n  \"question_id\": \"Q01\",\n  \"answer\": \"The quotable descent alarm exchanges are the early 500 code/alarm report and the 1201 alarm response at 3000 feet. A 1202 acknowledgment also appears in the text, but its turn is only five words, below the eight-word quote minimum.\",\n  \"not_found\": false,\n  \"claims\": [\n    {\n      \"id\": \"c1\",\n      \"text\": \"Early in the lunar descent, the crew reported a 500 alarm, said they had gone to DESCENT 1 and were back in AUTO, and Mission Control acknowledged seeing it.\",\n      \"type\": \"single\",\n      \"citations\": [\n        {\n          \"file\": \"as11-tec\",\n          \"marker\": \"[as11-tec p.310]\",\n          \"page\": 310,\n          \"quote\": \"And, Houston, we got a 500 alarm early in the program. Went to DESCENT l, proceeded on it, and we're back at AUTO again. Over.\"\n        },\n        {\n          \"file\": \"as11-tec\",\n          \"marker\": \"[as11-tec p.310]\",\n          \"page\": 310,\n          \"quote\": \"Roger. We saw that, Buzz. Thank you much. Out.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"c2\",\n      \"text\": \"The crew then corrected that the 500 item was a code rather than an alarm.\",\n      \"type\": \"single\",\n      \"citations\": [\n        {\n          \"file\": \"as11-tec\",\n          \"marker\": \"[as11-tec p.310]\",\n          \"page\": 310,\n          \"quote\": \"All right. I say again - Okay. That wasn't an alarm; that was a code. Okay.\"\n        },\n        {\n          \"file\": \"as11-tec\",\n          \"marker\": \"[as11-tec p.310]\",\n          \"page\": 310,\n          \"quote\": \"And, Houston, we got a 500 alarm early in the program. Went to DESCENT l, proceeded on it, and we're back at AUTO again. Over.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"c3\",\n      \"text\": \"At 3000 feet, the crew called a program alarm, and Mission Control responded to a 1201 alarm by saying it was GO and the same type.\",\n      \"type\": \"single\",\n      \"citations\": [\n        {\n          \"file\": \"as11-tec\",\n          \"marker\": \"[as11-tec p.314]\",\n          \"page\": 314,\n          \"quote\": \"Roger. Understand. GO for landing. 3000 feet. PROGRAM _LAI_.\"\n        },\n        {\n          \"file\": \"as11-tec\",\n          \"marker\": \"[as11-tec p.314]\",\n          \"page\": 314,\n          \"quote\": \"Roger. 1201 alarm. We're GO. Same type. We're GO.\"\n        }\n      ]\n    }\n  ]\n}",
+  "reasoning_chars": 80630,
+  "stream_chunks": 5498,
+  "b2_chunks_k": 290,
+  "b2_est_tokens": 149542
+}

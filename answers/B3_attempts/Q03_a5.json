@@ -1,0 +1,83 @@
+{
+  "question_id": "Q03",
+  "answer": "The clearest recurring problem categories in the corpus are communications noise or loss, docking/probe capture trouble, computer or program alarms, and electrical power faults.",
+  "not_found": false,
+  "claims": [
+    {
+      "id": "c1",
+      "text": "Communications noise or loss recurred on Apollo 12 and Apollo 13.",
+      "type": "recurrence",
+      "citations": [
+        {
+          "file": "as12-tec",
+          "marker": "[as12-tec p.861]",
+          "page": 861,
+          "quote": "Roger. We're getting a lot of noise on the high gain in this attitude. How about me going to OMNI at this time?"
+        },
+        {
+          "file": "as13-tec",
+          "marker": "[as13-tec p.261]",
+          "page": 261,
+          "quote": "The noise we're experiencing is similar to what we had sometime before when you switched stations."
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "text": "Docking probe capture problems recurred on Apollo 12 and Apollo 14.",
+      "type": "recurrence",
+      "citations": [
+        {
+          "file": "as12-tec",
+          "marker": "[as12-tec p.27]",
+          "page": 27,
+          "quote": "Okay, Houston. We hit it twice and - Sure looks like we're closing fast enough. I'm going to back back out here and try it again."
+        },
+        {
+          "file": "as14-tec",
+          "marker": "[as14-tec p.28]",
+          "page": 28,
+          "quote": "Okay, Houston. We backed out a little bit, and that last time I hit it pretty good and we're Just not getting - getting the capture latches in there."
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "text": "Computer or program alarms recurred on Apollo 11 and Apollo 12.",
+      "type": "recurrence",
+      "citations": [
+        {
+          "file": "as11-tec",
+          "marker": "[as11-tec p.316]",
+          "page": 316,
+          "quote": "Roger. 1201 alarm. We're GO. Same type. We're GO."
+        },
+        {
+          "file": "as12-tec",
+          "marker": "[as12-tec p.12]",
+          "page": 12,
+          "quote": "Okay. We Just got a PROGRAM ALARM 20430, whatever that is."
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "text": "Electrical power faults recurred on Apollo 12 and Apollo 13.",
+      "type": "recurrence",
+      "citations": [
+        {
+          "file": "as12-tec",
+          "marker": "[as12-tec p.4]",
+          "page": 4,
+          "quote": "I got three fuel cell lights, an ac bus light; a fuel cell disconnect, ac bus overload 1 and 2, ma_, bus A and B out."
+        },
+        {
+          "file": "as13-tec",
+          "marker": "[as13-tec p.167]",
+          "page": 167,
+          "quote": "Houston, we've had a problem. We've had a MAIN B BUS UNDERVOLT."
+        }
+      ]
+    }
+  ]
+}

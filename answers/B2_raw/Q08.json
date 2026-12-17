@@ -1,0 +1,23 @@
+{
+  "ok": true,
+  "status_code": 200,
+  "latency_sec": 91.668,
+  "ttft_sec": 6.892,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 135100,
+    "completion_tokens": 4891,
+    "total_tokens": 139991,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 4331
+    }
+  },
+  "content": "{\n  \"question_id\": \"Q08\",\n  \"answer\": \"Two wording differences appear when the Apollo 12 LM onboard transcript is compared with the air-to-ground transcript: the footpad discussion differs in references to the right-hand pad and in 'So it must have' versus 'They must have'; later, the onboard transcript says 'rocks' where the air-to-ground says 'rock.'\",\n  \"not_found\": false,\n  \"claims\": [\n    {\n      \"id\": \"c1\",\n      \"text\": \"In the footpad exchange, the onboard LM transcript has 'right-hand-side one' and 'So it must have,' while the air-to-ground transcript has 'right-hand ...' and 'They must have.'\",\n      \"type\": \"comparison\",\n      \"citations\": [\n        {\n          \"file\": \"as12-lm\",\n          \"marker\": \"[as12-lm p.155]\",\n          \"page\": 155,\n          \"quote\": \"The right-hand footpad seems to have bounced; that'd be the plus Y, the right-hand-side one; the others don't seem to have. So it must have - maybe hit there first, and rocked back and forth or something.\"\n        },\n        {\n          \"file\": \"as12-tec\",\n          \"marker\": \"[as12-tec p.438]\",\n          \"page\": 438,\n          \"quote\": \"The right-hand footpad seems to have bounced; that'd be the plus Y, the right-hand ...; the others don't seem to have. They must have - maybe hit there first, and rocked 'back and forth or something.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"c2\",\n      \"text\": \"During the surface photography, the onboard LM transcript says 'Take two of the rocks,' while the air-to-ground transcript says 'Take two of the rock.'\",\n      \"type\": \"comparison\",\n      \"citations\": [\n        {\n          \"file\": \"as12-lm\",\n          \"marker\": \"[as12-lm p.397]\",\n          \"page\": 397,\n          \"quote\": \"Okay. Here's one of a rock. Take two of the rocks. Now, I am taking a picture of Pete's footprint in the soil.\"\n        },\n        {\n          \"file\": \"as12-tec\",\n          \"marker\": \"[as12-tec p.711]\",\n          \"page\": 711,\n          \"quote\": \"Here's one of a rock. Take two of the rock. Now, I am taking a picture of Pete's footprint in the soil.\"\n        }\n      ]\n    }\n  ]\n}",
+  "reasoning_chars": 22698,
+  "stream_chunks": 1319,
+  "b2_chunks_k": 283,
+  "b2_est_tokens": 149827
+}

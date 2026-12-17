@@ -1,0 +1,83 @@
+{
+  "question_id": "Q06",
+  "answer": "The problem came down first as a MAIN B BUS UNDERVOLT report from the commander, followed by the LMP's account of a large bang, a MAIN BUS A UNDERVOLT, and a computer RESTART with a PGNCS light. Houston told them to stand by, repeated the RESTART/PGNCS indication, and then directed fuel-cell reconnection; the LMP answered that fuel cells 1 and 3 had gray flags but zero flow.",
+  "not_found": false,
+  "claims": [
+    {
+      "id": "c1",
+      "text": "The commander reported a problem and a MAIN B BUS UNDERVOLT, and the lunar module pilot soon added a MAIN BUS A UNDERVOLT.",
+      "type": "single",
+      "citations": [
+        {
+          "file": "as13-tec",
+          "marker": "[as13-tec p.167]",
+          "page": 167,
+          "quote": "Houston, we've had a problem. We've had a MAIN B BUS UNDERVOLT."
+        },
+        {
+          "file": "as13-tec",
+          "marker": "[as13-tec p.167]",
+          "page": 167,
+          "quote": "Yes. We got a MAIN BUS A UNDERVOLT now, too, showing."
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "text": "The lunar module pilot described the voltage as still looking good at that moment but reported a large bang associated with the CAUTION AND WARNING; the commander also reported a computer RESTART and a PGNCS light.",
+      "type": "single",
+      "citations": [
+        {
+          "file": "as13-tec",
+          "marker": "[as13-tec p.167]",
+          "page": 167,
+          "quote": "Okay. Right now, Houston, the voltage is - is looking good. And we had a pretty large bang associated with the CAUTION AND WARNING there."
+        },
+        {
+          "file": "as13-tec",
+          "marker": "[as13-tec p.167]",
+          "page": 167,
+          "quote": "And, Houston, we had a RESTART on our computer and we had a PGNCS light and the RESTART RESET."
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "text": "Houston told the crew to stand by while it looked at the problem and repeated back the RESTART and PGNCS-light indication.",
+      "type": "single",
+      "citations": [
+        {
+          "file": "as13-tec",
+          "marker": "[as13-tec p.167]",
+          "page": 167,
+          "quote": "Okay, stand by, 13. We're looking at it."
+        },
+        {
+          "file": "as13-tec",
+          "marker": "[as13-tec p.167]",
+          "page": 167,
+          "quote": "Roger. RESTART and a PGNCS light. RES_ on a PGNCS, RESET - -"
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "text": "Houston then directed the crew to reconnect fuel cell 1 to MAIN A and fuel cell 3 to MAIN B and to verify quad Delta was open; the lunar module pilot replied that both fuel cells showed gray flags but zero flow.",
+      "type": "single",
+      "citations": [
+        {
+          "file": "as13-tec",
+          "marker": "[as13-tec p.168]",
+          "page": 168,
+          "quote": "13, Houston. We'd like you to attempt to reconnect fuel cell 1 to MAIN A and fuel cell 3 to MAIN B. Verify that quad Delta is open."
+        },
+        {
+          "file": "as13-tec",
+          "marker": "[as13-tec p.168]",
+          "page": 168,
+          "quote": "Okay, Houston. I'm showing - I tried to reset and fuel cell 1 and 3 are both showing gray flags, but they are both showing zip on the flows."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "question_id": "Q04",
+  "answer": "Onboard (as12-cm) the strike is raw confusion: the CMP asks 'What was that? Lightning flashing on the ground?'; the panel is unreadable because 'everything's on'; the CDR notes a small yaw deviation; the CMP admits he didn't know where they were or what they were doing; and the CMP remarks that the simulator never gave them this. The air-to-ground record (as12-tec) adds the ground's picture and the crew's later reporting: a tentative analysis that Apollo 12 was struck twice by lightning during lift-off, at 36 seconds after lift-off and again at 52 seconds after the Saturn left the pad; all six talkbacks barber-poled with the fuel cell and AC bus lights on; the electrical sequence - three fuel cells off at 36 seconds, two back on line at 142 seconds and the third at 170 seconds; the CDR's note that nothing in the malfunction procedures covers that series of lights; his reconstruction that the platform did not fail with the fuel cells but was dumped by the second strike; and the CC's confirmation that the platform was lost at 56 seconds simultaneously with the second strike. The CDR also says they saw it from inside and would like to see it from outside the next time.",
+  "not_found": false,
+  "claims": [
+    {
+      "id": "c1",
+      "text": "The CMP's real-time question about the flash contrasts with the ground's later tentative analysis, which placed the strikes at 36 seconds after lift-off and again at 52 seconds after the Saturn left the pad.",
+      "type": "comparison",
+      "citations": [
+        {
+          "file": "as12-cm",
+          "marker": "[as12-cm p.30]",
+          "page": 30,
+          "quote": "What was that? Lightning flashing on the ground?"
+        },
+        {
+          "file": "as12-tec",
+          "marker": "[as12-tec p.899]",
+          "page": 899,
+          "quote": "A tentative analysis shows that the Apollo 12 was struck twice by lightning during lift-off."
+        },
+        {
+          "file": "as12-tec",
+          "marker": "[as12-tec p.899]",
+          "page": 899,
+          "quote": "the strike occurred at 36 seconds after lift-off and again at 52 seconds after the Saturn left the pad"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "text": "What the CMP experienced onboard as an unreadable panel with everything on was later reported to the ground as a specific set of indications - all six talkbacks barber-poled, with the fuel cell and AC bus lights on.",
+      "type": "comparison",
+      "citations": [
+        {
+          "file": "as12-cm",
+          "marker": "[as12-cm p.30]",
+          "page": 30,
+          "quote": "I couldn't even read the pan - the panels. Hell, I said everything's on, A1 - -"
+        },
+        {
+          "file": "as12-tec",
+          "marker": "[as12-tec p.901]",
+          "page": 901,
+          "quote": "Oh, yes. They indicated barber - all - all six of them were barber poled; and FUEL CELL l, 2, 3 lisht were on, and AC BUS i and 2 light were on"
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "text": "The onboard tape has the CDR's immediate reaction to the flash, while in the air-to-ground he says they saw it from inside and would like to see it from outside the next time.",
+      "type": "comparison",
+      "citations": [
+        {
+          "file": "as12-cm",
+          "marker": "[as12-cm p.30]",
+          "page": 30,
+          "quote": "Hey, you know, this is neat. Oh, boy! That was a big one."
+        },
+        {
+          "file": "as12-tec",
+          "marker": "[as12-tec p.899]",
+          "page": 899,
+          "quote": "Hey, that's great. We're sure looking forward to seeing those films. We saw it from inside, but we'd sure like to see it fr(zn outside the next time."
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "text": "Onboard during ascent the CMP did not know where the spacecraft was or what it was doing; the air-to-ground record later reconstructs the electrical sequence - three fuel cells off at 36 seconds, two back on line at 142 seconds and the third at 170 seconds.",
+      "type": "comparison",
+      "citations": [
+        {
+          "file": "as12-cm",
+          "marker": "[as12-cm p.28]",
+          "page": 28,
+          "quote": "I didn't know where we were, what we were doing; I just knew that 3:18 was time to get rid of the tower"
+        },
+        {
+          "file": "as12-tec",
+          "marker": "[as12-tec p.901]",
+          "page": 901,
+          "quote": "Okay, on your request before, we showed that at 36 seconds, three fuel cells went off"
+        },
+        {
+          "file": "as12-tec",
+          "marker": "[as12-tec p.901]",
+          "page": 901,
+          "quote": "at 1 plus 42, two fuel cells were on line; and at 1 'plus 70 - or I'm sorry that's 142 seconds, two fuel cells were on line; and 170 seconds, the third one came on."
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "text": "Onboard the CMP remarks that the simulator never gave them this, and over the air-to-ground the CDR reports that the malfunction procedures cover none of that particular series of lights.",
+      "type": "comparison",
+      "citations": [
+        {
+          "file": "as12-cm",
+          "marker": "[as12-cm p.31]",
+          "page": 31,
+          "quote": "Yes. SIM SUPE never gave us that, at all."
+        },
+        {
+          "file": "as12-tec",
+          "marker": "[as12-tec p.901]",
+          "page": 901,
+          "quote": "I also looked at the malfunction procedures and there's nothing that covers that particular series of lights."
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "text": "Onboard the CDR notes a small yaw deviation; in the air-to-ground he reconstructs that the platform must have been dumped by the second strike, and the CC confirms it was lost at 56 seconds simultaneously with the second strike.",
+      "type": "comparison",
+      "citations": [
+        {
+          "file": "as12-cm",
+          "marker": "[as12-cm p.31]",
+          "page": 31,
+          "quote": "Yes, I wandered off in yaw Just a little."
+        },
+        {
+          "file": "as12-tec",
+          "marker": "[as12-tec p.902]",
+          "page": 902,
+          "quote": "However, the platform didn't go when all the fuel cells went. So, it must have been when we got hit the second time that that dumped the platform."
+        },
+        {
+          "file": "as12-tec",
+          "marker": "[as12-tec p.902]",
+          "page": 902,
+          "quote": "Okay, two things. First of all, we did confirm that you lost your platform at 56 simultaneously with the - the second strike."
+        }
+      ]
+    }
+  ]
+}

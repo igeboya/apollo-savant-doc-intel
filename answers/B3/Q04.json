@@ -1,0 +1,121 @@
+{
+  "question_id": "Q04",
+  "answer": "Both records cover the same post-strike recovery, but from different positions. The air-to-ground transcript carries the operational exchange: the detailed fuel-cell, AC-bus, and main-bus callouts, Houston's 'Try SCE to auxiliary' call and fuel-cell reset requests, and the CDR's explicit lightning explanation. The onboard DSE transcript adds the crew's private running commentary: the CMP's 'lost a whole bunch of stuff', his inability to identify the fault, the 'FCE' mishearing, the conclusion that all the fuel cells were lost, the 'better SIMs' joke, and the later vague remark that something took care of the panels.",
+  "not_found": false,
+  "claims": [
+    {
+      "id": "c1",
+      "text": "Immediately after the electrical failure, the onboard transcript has the CMP saying he had lost a whole bunch of stuff, while the air-to-ground transcript has the CDR listing the specific fuel-cell, AC-bus, and main-bus lights.",
+      "type": "comparison",
+      "citations": [
+        {
+          "file": "as12-cm",
+          "marker": "[as12-cm p.5]",
+          "page": 5,
+          "quote": "I lost a whole bunch of stuff; I don't know - -"
+        },
+        {
+          "file": "as12-tec",
+          "marker": "[as12-tec p.4]",
+          "page": 4,
+          "quote": "I got three fuel cell lights, an ac bus light; a fuel cell disconnect, ac bus overload 1 and 2, ma_, bus A and B out."
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "text": "While the CDR's air-to-ground report was that the platform had been lost and everything had dropped out, the onboard transcript adds the CMP's comment that there was nothing he could tell was wrong.",
+      "type": "comparison",
+      "citations": [
+        {
+          "file": "as12-cm",
+          "marker": "[as12-cm p.5]",
+          "page": 5,
+          "quote": "I can't - There's nothing I can tell is wrong, Pete."
+        },
+        {
+          "file": "as12-tec",
+          "marker": "[as12-tec p.4]",
+          "page": 4,
+          "quote": "Okay, we Just lost the platform, gang. I don't know what happened here; we had everything in the world drop out."
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "text": "Houston's call to try 'SCE to auxiliary' was heard onboard as 'FCE to AUXILIARY', prompting the CDR to ask what that was.",
+      "type": "comparison",
+      "citations": [
+        {
+          "file": "as12-cm",
+          "marker": "[as12-cm p.6]",
+          "page": 6,
+          "quote": "Try FCE to AUXILIARY. What the hell is that?"
+        },
+        {
+          "file": "as12-tec",
+          "marker": "[as12-tec p.4]",
+          "page": 4,
+          "quote": "Apollo 12, Houston. Try SCE to auxiliary. Over."
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "text": "Houston asked the crew to try resetting the fuel cells, but onboard the CMP concluded that they had lost all the fuel cells.",
+      "type": "comparison",
+      "citations": [
+        {
+          "file": "as12-tec",
+          "marker": "[as12-tec p.5]",
+          "page": 5,
+          "quote": "Apollo 12, Houston. Try to reset your fuel cells now."
+        },
+        {
+          "file": "as12-cm",
+          "marker": "[as12-cm p.8]",
+          "page": 8,
+          "quote": "I'll tell you what I think happened. We lost all the fuel cells."
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "text": "After the event, the CDR joked on the air-to-ground link about needing more all-weather testing, while onboard he called the launch one of the better SIMs.",
+      "type": "comparison",
+      "citations": [
+        {
+          "file": "as12-tec",
+          "marker": "[as12-tec p.5]",
+          "page": 5,
+          "quote": "Think we need to do a little more all-weather testing."
+        },
+        {
+          "file": "as12-cm",
+          "marker": "[as12-cm p.9]",
+          "page": 9,
+          "quote": "Hey, that's one of the better SIMs, believe me. Phew! Man alive!"
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "text": "The onboard record has the CMP attributing the failures vaguely to something that took care of the panels, while the CDR on air-to-ground later put the lightning hypothesis to Houston.",
+      "type": "comparison",
+      "citations": [
+        {
+          "file": "as12-cm",
+          "marker": "[as12-cm p.16]",
+          "page": 16,
+          "quote": "Something took care of those panels, I'll say that for it."
+        },
+        {
+          "file": "as12-tec",
+          "marker": "[as12-tec p.8]",
+          "page": 8,
+          "quote": "Okay. What do you all figure - I think we got hit by lightning."
+        }
+      ]
+    }
+  ]
+}

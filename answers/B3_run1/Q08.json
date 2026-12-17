@@ -1,0 +1,6 @@
+{
+  "question_id": "Q08",
+  "answer": "Not found: I could not locate two verifiable points in the provided OCR corpus where the Apollo 12 LM onboard transcript (as12-lm) and the Apollo 12 air-to-ground transcript (as12-tec) record the same surface-work moment with different wording or detail. Both transcripts are noisy and heavily clipped, and any apparent differences I could see were transcription or OCR artifacts rather than substantiated discrepancies.",
+  "not_found": true,
+  "claims": []
+}

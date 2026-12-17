@@ -1,0 +1,26 @@
+{
+  "question_id": "Q10",
+  "answer": "Mission Control declared the crew GO for staging: \"Apollo ll, this is Houston. You are GO for staging.\"",
+  "not_found": false,
+  "claims": [
+    {
+      "id": "c1",
+      "text": "During Apollo 11 ascent, Mission Control gave GO calls, including GO for staging and a report that thrust was GO on all engines.",
+      "type": "single",
+      "citations": [
+        {
+          "file": "as11-tec",
+          "marker": "[as11-tec p.3]",
+          "page": 3,
+          "quote": "Apollo ll, this is Houston. You are GO for staging."
+        },
+        {
+          "file": "as11-tec",
+          "marker": "[as11-tec p.3]",
+          "page": 3,
+          "quote": "il, Houston. Thrust is GO, all engines. You're looking good."
+        }
+      ]
+    }
+  ]
+}

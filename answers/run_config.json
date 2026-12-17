@@ -1,0 +1,160 @@
+{
+  "model": "subq-savant-1.4",
+  "temperature": "omitted (API default 1)",
+  "max_tokens": "omitted (unbounded)",
+  "system_prompt_sha256": "865723cb6e8b8b1ef69a9b7cb725c36f06c8c62590b015cdff9c62b1a722b5ee",
+  "corpus_file": "corpus_F.txt",
+  "corpus_sha256": "13ed1c4578acc09e12fa02994a7a7296d2bd879754247a96e8a6cfd74a22f1e8",
+  "updated_utc": "2026-12-16T16:12:35.286244+00:00",
+  "b2_params": {
+    "chunk_boundary": "1 PDF page per [asXX-yyy p.N] marker",
+    "target_context_tokens": 150000,
+    "chars_per_token_est": 2.85
+  },
+  "arms": {
+    "B3": {
+      "Q01": {
+        "ok": true,
+        "prompt_tokens": 3380812,
+        "completion_tokens": 23845,
+        "latency_sec": 386.383
+      },
+      "Q02": {
+        "ok": true,
+        "prompt_tokens": 3380886,
+        "completion_tokens": 15245,
+        "latency_sec": 493.626
+      },
+      "Q03": {
+        "ok": true,
+        "prompt_tokens": 3380891,
+        "completion_tokens": 42753,
+        "latency_sec": 1212.409
+      },
+      "Q04": {
+        "ok": true,
+        "prompt_tokens": 3380895,
+        "completion_tokens": 25007,
+        "latency_sec": 658.489
+      },
+      "Q05": {
+        "ok": true,
+        "prompt_tokens": 3380878,
+        "completion_tokens": 31052,
+        "latency_sec": 668.197
+      },
+      "Q06": {
+        "ok": true,
+        "prompt_tokens": 3380877,
+        "completion_tokens": 12514,
+        "latency_sec": 359.617
+      },
+      "Q07": {
+        "ok": true,
+        "prompt_tokens": 3380875,
+        "completion_tokens": 34023,
+        "latency_sec": 610.783
+      },
+      "Q08": {
+        "ok": true,
+        "prompt_tokens": 3380883,
+        "completion_tokens": 32103,
+        "latency_sec": 726.355
+      },
+      "Q09": {
+        "ok": true,
+        "prompt_tokens": 3380885,
+        "completion_tokens": 125,
+        "latency_sec": 91.036
+      },
+      "Q10": {
+        "ok": true,
+        "prompt_tokens": 3380876,
+        "completion_tokens": 2598,
+        "latency_sec": 125.185
+      }
+    },
+    "B2": {
+      "Q01": {
+        "ok": true,
+        "prompt_tokens": 137932,
+        "completion_tokens": 18374,
+        "latency_sec": 285.145,
+        "b2_chunks_k": 290,
+        "b2_est_tokens": 149542
+      },
+      "Q02": {
+        "ok": true,
+        "prompt_tokens": 134756,
+        "completion_tokens": 17009,
+        "latency_sec": 389.014,
+        "b2_chunks_k": 258,
+        "b2_est_tokens": 149644
+      },
+      "Q03": {
+        "ok": true,
+        "prompt_tokens": 128389,
+        "completion_tokens": 12542,
+        "latency_sec": 179.462,
+        "b2_chunks_k": 242,
+        "b2_est_tokens": 149909
+      },
+      "Q04": {
+        "ok": true,
+        "prompt_tokens": 135629,
+        "completion_tokens": 30767,
+        "latency_sec": 467.478,
+        "b2_chunks_k": 263,
+        "b2_est_tokens": 149511
+      },
+      "Q05": {
+        "ok": true,
+        "prompt_tokens": 136709,
+        "completion_tokens": 16149,
+        "latency_sec": 347.562,
+        "b2_chunks_k": 264,
+        "b2_est_tokens": 149635
+      },
+      "Q06": {
+        "ok": true,
+        "prompt_tokens": 139373,
+        "completion_tokens": 5777,
+        "latency_sec": 85.096,
+        "b2_chunks_k": 282,
+        "b2_est_tokens": 149782
+      },
+      "Q07": {
+        "ok": true,
+        "prompt_tokens": 138418,
+        "completion_tokens": 18422,
+        "latency_sec": 276.665,
+        "b2_chunks_k": 286,
+        "b2_est_tokens": 149606
+      },
+      "Q08": {
+        "ok": true,
+        "prompt_tokens": 135100,
+        "completion_tokens": 4891,
+        "latency_sec": 91.668,
+        "b2_chunks_k": 283,
+        "b2_est_tokens": 149827
+      },
+      "Q09": {
+        "ok": true,
+        "prompt_tokens": 141375,
+        "completion_tokens": 189,
+        "latency_sec": 16.087,
+        "b2_chunks_k": 272,
+        "b2_est_tokens": 149964
+      },
+      "Q10": {
+        "ok": true,
+        "prompt_tokens": 140273,
+        "completion_tokens": 3922,
+        "latency_sec": 86.13,
+        "b2_chunks_k": 306,
+        "b2_est_tokens": 149755
+      }
+    }
+  }
+}

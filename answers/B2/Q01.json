@@ -1,0 +1,64 @@
+{
+  "question_id": "Q01",
+  "answer": "The quotable descent alarm exchanges are the early 500 code/alarm report and the 1201 alarm response at 3000 feet. A 1202 acknowledgment also appears in the text, but its turn is only five words, below the eight-word quote minimum.",
+  "not_found": false,
+  "claims": [
+    {
+      "id": "c1",
+      "text": "Early in the lunar descent, the crew reported a 500 alarm, said they had gone to DESCENT 1 and were back in AUTO, and Mission Control acknowledged seeing it.",
+      "type": "single",
+      "citations": [
+        {
+          "file": "as11-tec",
+          "marker": "[as11-tec p.310]",
+          "page": 310,
+          "quote": "And, Houston, we got a 500 alarm early in the program. Went to DESCENT l, proceeded on it, and we're back at AUTO again. Over."
+        },
+        {
+          "file": "as11-tec",
+          "marker": "[as11-tec p.310]",
+          "page": 310,
+          "quote": "Roger. We saw that, Buzz. Thank you much. Out."
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "text": "The crew then corrected that the 500 item was a code rather than an alarm.",
+      "type": "single",
+      "citations": [
+        {
+          "file": "as11-tec",
+          "marker": "[as11-tec p.310]",
+          "page": 310,
+          "quote": "All right. I say again - Okay. That wasn't an alarm; that was a code. Okay."
+        },
+        {
+          "file": "as11-tec",
+          "marker": "[as11-tec p.310]",
+          "page": 310,
+          "quote": "And, Houston, we got a 500 alarm early in the program. Went to DESCENT l, proceeded on it, and we're back at AUTO again. Over."
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "text": "At 3000 feet, the crew called a program alarm, and Mission Control responded to a 1201 alarm by saying it was GO and the same type.",
+      "type": "single",
+      "citations": [
+        {
+          "file": "as11-tec",
+          "marker": "[as11-tec p.314]",
+          "page": 314,
+          "quote": "Roger. Understand. GO for landing. 3000 feet. PROGRAM _LAI_."
+        },
+        {
+          "file": "as11-tec",
+          "marker": "[as11-tec p.314]",
+          "page": 314,
+          "quote": "Roger. 1201 alarm. We're GO. Same type. We're GO."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "question_id": "Q03",
+  "answer": "Recurring problem kinds documented in the corpus are computer/program alarms, power/electrical faults, docking/probe trouble, and camera/TV equipment trouble.",
+  "not_found": false,
+  "claims": [
+    {
+      "id": "c1",
+      "text": "Computer or program alarms recurred in Apollo 11 and Apollo 12.",
+      "type": "recurrence",
+      "citations": [
+        {
+          "file": "as11-tec",
+          "marker": "[as11-tec p.313]",
+          "page": 313,
+          "quote": "Roger. We got - We're GO on that alarm"
+        },
+        {
+          "file": "as12-tec",
+          "marker": "[as12-tec p.9]",
+          "page": 9,
+          "quote": "Okay. We Just got a PROG_AM ALARM 20430, whatever that is."
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "text": "Power or electrical faults recurred in Apollo 12 and Apollo 13.",
+      "type": "recurrence",
+      "citations": [
+        {
+          "file": "as12-tec",
+          "marker": "[as12-tec p.4]",
+          "page": 4,
+          "quote": "I got three fuel cell lights, an ac bus light; a fuel cell disconnect, ac bus overload 1 and 2, ma_, bus A and B out."
+        },
+        {
+          "file": "as13-tec",
+          "marker": "[as13-tec p.178]",
+          "page": 178,
+          "quote": "It appears to us that we're losing 02 flow through fuel cell 3. So, we want you to close the REAC valve on fuel cell 3."
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "text": "Docking or probe trouble recurred in Apollo 12 and Apollo 14.",
+      "type": "recurrence",
+      "citations": [
+        {
+          "file": "as12-tec",
+          "marker": "[as12-tec p.29]",
+          "page": 29,
+          "quote": "Okay, Houston. I hit it pretty good and held 4 seconds on contact and we did not latch."
+        },
+        {
+          "file": "as14-tec",
+          "marker": "[as14-tec p.27]",
+          "page": 27,
+          "quote": "Okay, Houston. We backed out a little bit, and that last time I hit it pretty good and we're Just not getting - getting the capture latches in there."
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "text": "Camera or television equipment trouble recurred in Apollo 14 and Apollo 15.",
+      "type": "recurrence",
+      "citations": [
+        {
+          "file": "as14-tec",
+          "marker": "[as14-tec p.575]",
+          "page": 575,
+          "quote": "Houston, I'm sure sorry the TV didn't work."
+        },
+        {
+          "file": "as15-tec",
+          "marker": "[as15-tec p.567]",
+          "page": 567,
+          "quote": "I tell you, that TV cable is going to be - is really making me mad."
+        }
+      ]
+    }
+  ]
+}

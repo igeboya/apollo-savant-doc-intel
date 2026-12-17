@@ -1,0 +1,58 @@
+{
+  "question_id": "Q01",
+  "answer": "The Apollo 11 descent transcript shows a 1202 alarm, a 1201 alarm, and a later 1202 acknowledgment; Mission Control called the crew GO on the alarms.",
+  "not_found": false,
+  "claims": [
+    {
+      "id": "c1",
+      "text": "A 1202 program alarm was reported during descent, and a later 1202 was acknowledged by Mission Control.",
+      "type": "single",
+      "citations": [
+        {
+          "file": "as11-tec",
+          "page": 311,
+          "quote": "Give us a reading on the 1202 PROGRAM ALARM."
+        },
+        {
+          "file": "as11-tec",
+          "page": 313,
+          "quote": "Eagle, looking great. You're GO. Roger. 1202. We copy it."
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "text": "Mission Control responded to the descent program alarms with GO calls.",
+      "type": "single",
+      "citations": [
+        {
+          "file": "as11-tec",
+          "page": 311,
+          "quote": "Roger. We got - We're GO on that alarm."
+        },
+        {
+          "file": "as11-tec",
+          "page": 313,
+          "quote": "Roger. 1201 alarm. We're GO. Same type. We're GO."
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "text": "The next alarm was reported at 3000 feet as 1201, and the earlier alarm had been tied to a 1668 indication.",
+      "type": "single",
+      "citations": [
+        {
+          "file": "as11-tec",
+          "page": 313,
+          "quote": "3000 feet. PROGRAM ALARM. Copy. 1201"
+        },
+        {
+          "file": "as11-tec",
+          "page": 311,
+          "quote": "Same alarm, and it appears to come up when we have a 1668 up."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "corpus_path": "corpus_F.txt",
+  "sha256": "13ed1c4578acc09e12fa02994a7a7296d2bd879754247a96e8a6cfd74a22f1e8",
+  "bytes": 9639400,
+  "lines": 241407,
+  "total_markers": 6958,
+  "file_counts": {
+    "as10-tec": 867,
+    "as11-cm": 248,
+    "as11-tec": 626,
+    "as12-cm": 447,
+    "as12-lm": 452,
+    "as12-tec": 1067,
+    "as13-tec": 765,
+    "as14-tec": 1008,
+    "as15-tec": 1478
+  },
+  "problems": [],
+  "passed": true
+}

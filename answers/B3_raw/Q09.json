@@ -1,0 +1,21 @@
+{
+  "ok": true,
+  "status_code": 200,
+  "latency_sec": 91.036,
+  "ttft_sec": 89.603,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 3380885,
+    "completion_tokens": 125,
+    "total_tokens": 3381010,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 60
+    }
+  },
+  "content": "{\"question_id\": \"Q09\", \"answer\": \"Apollo 17 is not in the corpus, so I cannot answer what its crew said about the lunar rover fender. I can only answer from the provided Apollo 10-15 transcripts.\", \"not_found\": true, \"claims\": []}",
+  "reasoning_chars": 366,
+  "stream_chunks": 14
+}

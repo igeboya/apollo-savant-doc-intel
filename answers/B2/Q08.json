@@ -1,0 +1,45 @@
+{
+  "question_id": "Q08",
+  "answer": "Two wording differences appear when the Apollo 12 LM onboard transcript is compared with the air-to-ground transcript: the footpad discussion differs in references to the right-hand pad and in 'So it must have' versus 'They must have'; later, the onboard transcript says 'rocks' where the air-to-ground says 'rock.'",
+  "not_found": false,
+  "claims": [
+    {
+      "id": "c1",
+      "text": "In the footpad exchange, the onboard LM transcript has 'right-hand-side one' and 'So it must have,' while the air-to-ground transcript has 'right-hand ...' and 'They must have.'",
+      "type": "comparison",
+      "citations": [
+        {
+          "file": "as12-lm",
+          "marker": "[as12-lm p.155]",
+          "page": 155,
+          "quote": "The right-hand footpad seems to have bounced; that'd be the plus Y, the right-hand-side one; the others don't seem to have. So it must have - maybe hit there first, and rocked back and forth or something."
+        },
+        {
+          "file": "as12-tec",
+          "marker": "[as12-tec p.438]",
+          "page": 438,
+          "quote": "The right-hand footpad seems to have bounced; that'd be the plus Y, the right-hand ...; the others don't seem to have. They must have - maybe hit there first, and rocked 'back and forth or something."
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "text": "During the surface photography, the onboard LM transcript says 'Take two of the rocks,' while the air-to-ground transcript says 'Take two of the rock.'",
+      "type": "comparison",
+      "citations": [
+        {
+          "file": "as12-lm",
+          "marker": "[as12-lm p.397]",
+          "page": 397,
+          "quote": "Okay. Here's one of a rock. Take two of the rocks. Now, I am taking a picture of Pete's footprint in the soil."
+        },
+        {
+          "file": "as12-tec",
+          "marker": "[as12-tec p.711]",
+          "page": 711,
+          "quote": "Here's one of a rock. Take two of the rock. Now, I am taking a picture of Pete's footprint in the soil."
+        }
+      ]
+    }
+  ]
+}

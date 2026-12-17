@@ -1,0 +1,64 @@
+{
+  "question_id": "Q05",
+  "answer": "Three same-period contrasts are: around 03:07, onboard TVC/servo-power switch talk versus air-to-ground crater identification; around 03:11, an onboard signal-strength report versus air-to-ground high-gain antenna troubleshooting; and around 05:15-05:16, an onboard P00/VERB 48 exchange versus Houston's DAP CSM update.",
+  "not_found": false,
+  "claims": [
+    {
+      "id": "c1",
+      "text": "At about 03:07:53, the onboard recording has the crew discussing TVC gimbal drive and servo power, while the nearby air-to-ground excerpt at 03:06:39 is crater identification.",
+      "type": "comparison",
+      "citations": [
+        {
+          "file": "as11-cm",
+          "marker": "[as11-cm p.85]",
+          "page": 85,
+          "quote": "No. The TVC GIMBAL DRIVE, PITCH and YAW, to AUTO. That didn't do anything, did it?"
+        },
+        {
+          "file": "as11-tec",
+          "marker": "[as11-tec p.234]",
+          "page": 234,
+          "quote": "Three craters - three horizontal craters that you now have in the field of view are immediately underneath the ground track."
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "text": "At 03:11:26, the onboard recording has the CMP report that he is locked on with about half signal strength, while the air-to-ground call at 03:12:52 says Houston still cannot pick him up on high gain and requests manual wide beam.",
+      "type": "comparison",
+      "citations": [
+        {
+          "file": "as11-cm",
+          "marker": "[as11-cm p.127]",
+          "page": 127,
+          "quote": "I got the high-gain angles, and they should be good angles. And I'm locked on and I got about a half signal strength, and they can't hear me."
+        },
+        {
+          "file": "as11-tec",
+          "marker": "[as11-tec p.261]",
+          "page": 261,
+          "quote": "We're still unable to pick you up on the high gain antenna. Request you go to MANUAL, and wide beamwidth."
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "text": "At 05:15:29, the onboard recording has the CDR asking who wants what in P00 with VERB 48, while the air-to-ground call at 05:16:21 announces a DAP CSM update.",
+      "type": "comparison",
+      "citations": [
+        {
+          "file": "as11-cm",
+          "marker": "[as11-cm p.245]",
+          "page": 245,
+          "quote": "Okay, we're in P00, now who wants what, VERB 48?"
+        },
+        {
+          "file": "as11-tec",
+          "marker": "[as11-tec p.510]",
+          "page": 510,
+          "quote": "ll, Houston. We have a DAP CSM update for cu."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "question_id": "Q10",
+  "answer": "Houston declared Apollo 11 GO for staging: \"Apollo ll, this is Houston. You are GO for staging.\"",
+  "not_found": false,
+  "claims": [
+    {
+      "id": "c1",
+      "text": "Mission Control declared Apollo 11 GO for staging.",
+      "type": "single",
+      "citations": [
+        {
+          "file": "as11-tec",
+          "marker": "[as11-tec p.3]",
+          "page": 3,
+          "quote": "Apollo ll, this is Houston. You are GO for staging."
+        },
+        {
+          "file": "as11-tec",
+          "marker": "[as11-tec p.5]",
+          "page": 5,
+          "quote": "11, this is Houston. You are GO for staging. Over."
+        }
+      ]
+    }
+  ]
+}

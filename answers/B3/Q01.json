@@ -1,0 +1,64 @@
+{
+  "question_id": "Q01",
+  "answer": "In the Apollo 11 air-to-ground descent transcript, the program-alarm exchanges center on 1202 and 1201. The crew reported the 1202 alarm and asked for a reading on it, and Mission Control replied that they were GO on the alarm. A 1201 alarm was also called out, with Houston again saying the crew was GO and that it was the same type. The one-word callouts themselves are too short to quote under the 8-word rule, so the claims use the longer surrounding utterances.",
+  "not_found": false,
+  "claims": [
+    {
+      "id": "c1",
+      "text": "The program-alarm numbers called out during the lunar descent were 1202 and 1201.",
+      "type": "single",
+      "citations": [
+        {
+          "file": "as11-tec",
+          "marker": "[as11-tec p.313]",
+          "page": 313,
+          "quote": "Give us a reading on the 1202 PROGRAM ALARM."
+        },
+        {
+          "file": "as11-tec",
+          "marker": "[as11-tec p.314]",
+          "page": 314,
+          "quote": "Roger. 1201 alarm. We're GO. Same type. We're GO."
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "text": "Mission Control responded to the alarm calls by declaring the crew GO.",
+      "type": "single",
+      "citations": [
+        {
+          "file": "as11-tec",
+          "marker": "[as11-tec p.313]",
+          "page": 313,
+          "quote": "Roger. We got - We're GO on that alarm."
+        },
+        {
+          "file": "as11-tec",
+          "marker": "[as11-tec p.314]",
+          "page": 314,
+          "quote": "Roger. 1201 alarm. We're GO. Same type. We're GO."
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "text": "The alarm recurred, and Mission Control characterized it as the same type of alarm.",
+      "type": "single",
+      "citations": [
+        {
+          "file": "as11-tec",
+          "marker": "[as11-tec p.313]",
+          "page": 313,
+          "quote": "Same alarm, and it appears to come up when we have a 1668 up."
+        },
+        {
+          "file": "as11-tec",
+          "marker": "[as11-tec p.314]",
+          "page": 314,
+          "quote": "Roger. 1201 alarm. We're GO. Same type. We're GO."
+        }
+      ]
+    }
+  ]
+}

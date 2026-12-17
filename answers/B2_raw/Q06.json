@@ -1,0 +1,23 @@
+{
+  "ok": true,
+  "status_code": 200,
+  "latency_sec": 85.096,
+  "ttft_sec": 6.052,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 139373,
+    "completion_tokens": 5777,
+    "total_tokens": 145150,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 4986
+    }
+  },
+  "content": "{\n  \"question_id\": \"Q06\",\n  \"answer\": \"On the air-to-ground loop the first report from the crew was the CDR telling Houston that the CO2 value was getting high and that they had a DPS ECS light and a blinking component light. Houston's immediate replies were brief: it confirmed it read them loud and clear, said it had the report and asked them to stand by, then told them it would get back in a couple of minutes about switching to the other canister and offered advice on setting up the PTC (concentrate on roll first, then pitch, taking whatever yaw resulted). The CDR answered that he had already tried that but got pitch coupled in when he did roll only.\",\n  \"not_found\": false,\n  \"claims\": [\n    {\n      \"id\": \"c1\",\n      \"text\": \"The crew's first report to Houston was the CDR saying the CO2 value was getting high and that they had a DPS ECS light and a blinking component light.\",\n      \"type\": \"single\",\n      \"citations\": [\n        {\n          \"file\": \"as13-tec\",\n          \"marker\": \"[as13-tec p.354]\",\n          \"page\": 354,\n          \"quote\": \"Ail right. C02. Our (!02 value is getting high. We had a DPS ECS light and a blinking component light.\"\n        },\n        {\n          \"file\": \"as13-tec\",\n          \"marker\": \"[as13-tec p.354]\",\n          \"page\": 354,\n          \"quote\": \"Okay. Did you hear what I just said about the ECS light and the blinking C02 component light?\"\n        }\n      ]\n    },\n    {\n      \"id\": \"c2\",\n      \"text\": \"Houston's first responses were short: it confirmed it read them loud and clear and said it would have to get back in a couple of minutes on whether to switch to the other canister.\",\n      \"type\": \"single\",\n      \"citations\": [\n        {\n          \"file\": \"as13-tec\",\n          \"marker\": \"[as13-tec p.354]\",\n          \"page\": 354,\n          \"quote\": \"Okay. Read you loud and clear now, Jim.\"\n        },\n        {\n          \"file\": \"as13-tec\",\n          \"marker\": \"[as13-tec p.354]\",\n          \"page\": 354,\n          \"quote\": \"Okay, Jim. We're going to have to get back with you in a couple of minutes on whether or not we switch over at this time to your other canister.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"c3\",\n      \"text\": \"Houston then advised on PTC setup, suggesting roll be concentrated on first and then pitch, taking whatever yaw resulted; the CDR replied he had tried that but got pitch coupling when doing roll only.\",\n      \"type\": \"single\",\n      \"citations\": [\n        {\n          \"file\": \"as13-tec\",\n          \"marker\": \"[as13-tec p.354]\",\n          \"page\": 354,\n          \"quote\": \"Second point, it might help in setting up this PTC if you concentrate on roll first, and get that going; and then work on pitch, when roll is established, and sort of take whatever yaw you get.\"\n        },\n        {\n          \"file\": \"as13-tec\",\n          \"marker\": \"[as13-tec p.354]\",\n          \"page\": 354,\n          \"quote\": \"Okay. Vance, I tried that but when I start doing roll only I get pitch coupled in with it.\"\n        }\n      ]\n    }\n  ]\n}",
+  "reasoning_chars": 23746,
+  "stream_chunks": 1519,
+  "b2_chunks_k": 282,
+  "b2_est_tokens": 149782
+}

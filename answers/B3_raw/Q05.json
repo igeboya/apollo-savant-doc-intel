@@ -1,0 +1,21 @@
+{
+  "ok": true,
+  "status_code": 200,
+  "latency_sec": 668.197,
+  "ttft_sec": 87.876,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 3380878,
+    "completion_tokens": 31052,
+    "total_tokens": 3411930,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 30363
+    }
+  },
+  "content": "{\"question_id\":\"Q05\",\"answer\":\"Three onboard-only items occur during the Apollo 11 Canary/Tananarive pass: the CMP's optics-zero/cover comment at 00:00:38:46, his optics-jettison remark at 00:00:39:40, and his horizon/dark-adaptation comment at 00:00:39:55. The nearby air-to-ground record carries different calls at 00:00:39:04 and 00:00:39:10.\",\"not_found\":false,\"claims\":[{\"id\":\"c1\",\"text\":\"At 00:00:38:46 the CM onboard recorder has the CMP reporting OPTICS ZERO and Jettisoning the cover, while the air-to-ground record at 00:00:39:04 carries the CDR's VHF Simplex radio check instead.\",\"type\":\"comparison\",\"citations\":[{\"file\":\"as11-cm\",\"marker\":\"[as11-cm p.5]\",\"page\":5,\"quote\":\"OPTICS ZERO is OFF. I'm going to Jettison the .. cover - -\"},{\"file\":\"as11-tec\",\"marker\":\"[as11-tec p.7]\",\"page\":7,\"quote\":\"Houston, Apollo 11. Read you on VHF 1 Simplex. How do you read? Over.\"}]},{\"id\":\"c2\",\"text\":\"At 00:00:39:40 the onboard recorder has the CMP saying he Jettisoned the optics and asking whether they were seen, while the air-to-ground record at 00:00:39:10 has Houston discussing the 103.0 by 103.0 orbit.\",\"type\":\"comparison\",\"citations\":[{\"file\":\"as11-cm\",\"marker\":\"[as11-cm p.5]\",\"page\":5,\"quote\":\"I Jettisoned the optics; I hope they went. Did you see them go?\"},{\"file\":\"as11-tec\",\"marker\":\"[as11-tec p.7]\",\"page\":7,\"quote\":\"Roger, 11. This is Houston. We're reading you loud and fairly clearly. For your information, Canary radar shows you in a 103.0 by _103.0 orbit. Over,\"}]},{\"id\":\"c3\",\"text\":\"At 00:00:39:55 the onboard recorder has the CMP's comment about seeing the horizon and lacking dark adaptation, while the air-to-ground record at 00:00:39:10 contains only Houston's orbit-status call.\",\"type\":\"comparison\",\"citations\":[{\"file\":\"as11-cm\",\"marker\":\"[as11-cm p.5]\",\"page\":5,\"quote\":\"Can't really tell here. I think I'm seeing the horizon - out there, but I'm ... far from being dark-adapted; it's hard to tell -\"},{\"file\":\"as11-tec\",\"marker\":\"[as11-tec p.7]\",\"page\":7,\"quote\":\"Roger, 11. This is Houston. We're reading you loud and fairly clearly. For your information, Canary radar shows you in a 103.0 by _103.0 orbit. Over,\"}]}]}",
+  "reasoning_chars": 117194,
+  "stream_chunks": 9366
+}

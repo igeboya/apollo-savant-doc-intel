@@ -1,0 +1,121 @@
+{
+  "question_id": "Q02",
+  "answer": "First problem mention per mission: Apollo 10 - evaporator high outlet temperature with OFF-SCALE LOW steam pressure; Apollo 11 - TV/FM downlink not received; Apollo 12 - fuel-cell and bus dropout seconds after lift-off; Apollo 13 - early inboard cutoff on engine 5; Apollo 14 - LM docking probe failed to capture; Apollo 15 - unable to confirm fuel-cell 2 H2 purge flow.",
+  "not_found": false,
+  "claims": [
+    {
+      "id": "c1",
+      "text": "Apollo 10's first reported problem was the evaporator, which the CMP said was showing a high outlet temperature and OFF-SCALE LOW steam pressure, and Houston responded by directing the crew to close the primary back-pressure valve and activate the secondary loop.",
+      "type": "single",
+      "citations": [
+        {
+          "file": "as10-tec",
+          "marker": "[as10-tec p.9]",
+          "page": 9,
+          "quote": "And, Charlie, have them take a look at our evaporator. We're reading a high outlet temperature and OFF-SCALE LOW on the steam pressure right now."
+        },
+        {
+          "file": "as10-tec",
+          "marker": "[as10-tec p.9]",
+          "page": 9,
+          "quote": "10, Houston. Your S-IVB is safe. We'd like you - On the evaporator, we'd like for you to close the PRIMARY BACK PRESSURE valve, and activate the SECONDARY LOOP."
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "text": "Apollo 11's first reported problem was that Houston was not receiving the TV/FM downlink during the post-TLI pass, while the crew believed they were transmitting.",
+      "type": "single",
+      "citations": [
+        {
+          "file": "as11-tec",
+          "marker": "[as11-tec p.11]",
+          "page": 11,
+          "quote": "Apollo 11, this is Houston. We are noz receiving your FM downlink yet. We are standing by."
+        },
+        {
+          "file": "as11-tec",
+          "marker": "[as11-tec p.11]",
+          "page": 11,
+          "quote": "Roger. Loud and clear. We think we are transmitting to you."
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "text": "Apollo 12's first anomaly came seconds after lift-off, when the CMP reported losing a whole bunch of stuff and the CDR reported that a whole bunch of buses had dropped out.",
+      "type": "single",
+      "citations": [
+        {
+          "file": "as12-tec",
+          "marker": "[as12-tec p.4]",
+          "page": 4,
+          "quote": "I lost a whole bunch of stuff; I don't know - -"
+        },
+        {
+          "file": "as12-tec",
+          "marker": "[as12-tec p.4]",
+          "page": 4,
+          "quote": "Roger. We had a whole bunch of buses drop out."
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "text": "Apollo 13's first reported problem was the early inboard engine cutoff: the CDR asked about engine 5, and Houston said it did not have the story on why the inboard engine cut off early but that the other engines were GO.",
+      "type": "single",
+      "citations": [
+        {
+          "file": "as13-tec",
+          "marker": "[as13-tec p.10]",
+          "page": 10,
+          "quote": "And, Houston, what's the story on engine 5?"
+        },
+        {
+          "file": "as13-tec",
+          "marker": "[as13-tec p.10]",
+          "page": 10,
+          "quote": "Jim, Houston. We don't have the story on why the inboard out was early, but the other engines are GO and you are GO."
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "text": "Apollo 14's first major anomaly was the LM docking probe failing to capture, after which Houston said it was about out of ideas and suggested another docking attempt.",
+      "type": "single",
+      "citations": [
+        {
+          "file": "as14-tec",
+          "marker": "[as14-tec p.27]",
+          "page": 27,
+          "quote": "Man, we'd better back off here and think about this one, Houston."
+        },
+        {
+          "file": "as14-tec",
+          "marker": "[as14-tec p.28]",
+          "page": 28,
+          "quote": "14, Houston. We're about out of ideas here. Sug- gest you verify you got it - the switch back in RETRACT and then give it another try at docking."
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "text": "Apollo 15's first anomaly after TLI was the LMP being unable to confirm fuel-cell 2 hydrogen purge flow, with Houston replying that it could not help confirm the purge from the ground.",
+      "type": "single",
+      "citations": [
+        {
+          "file": "as15-tec",
+          "marker": "[as15-tec p.14]",
+          "page": 14,
+          "quote": "On the H2 purge, fuel cell 2, I cannot confirm since I had no - no read-out of a flow indication, or a caution and warning associated with that flow."
+        },
+        {
+          "file": "as15-tec",
+          "marker": "[as15-tec p.14]",
+          "page": 14,
+          "quote": "This is Houston. We're unable to help you on confirming that purge down here, Jim."
+        }
+      ]
+    }
+  ]
+}

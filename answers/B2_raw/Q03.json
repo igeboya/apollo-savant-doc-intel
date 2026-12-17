@@ -1,0 +1,23 @@
+{
+  "ok": true,
+  "status_code": 200,
+  "latency_sec": 179.462,
+  "ttft_sec": 5.686,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 128389,
+    "completion_tokens": 12542,
+    "total_tokens": 140931,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 11515
+    }
+  },
+  "content": "{\"question_id\":\"Q03\",\"answer\":\"Several problem types recur across missions in the corpus: communications (Apollo 11, 12), cooling or temperature (Apollo 10, 15), docking (Apollo 11, 14), computer or alarms (Apollo 12, 14), equipment handling (Apollo 12, 14), and power-system alarms (Apollo 10, 13).\",\"not_found\":false,\"claims\":[{\"id\":\"c1\",\"text\":\"Communications trouble recurs: Apollo 11 reported antenna switching problems, and Apollo 12 reported garbled, broken transmissions.\",\"type\":\"recurrence\",\"citations\":[{\"file\":\"as11-tec\",\"marker\":\"[as11-tec p.209]\",\"page\":209,\"quote\":\"Roger. You cut out after Tommy Jacobs. I guess we got into antenna switching problems.\"},{\"file\":\"as12-tec\",\"marker\":\"[as12-tec p.732]\",\"page\":732,\"quote\":\"Stand by, Dick. We still have a lot of garbling, and broken up.\"}]},{\"id\":\"c2\",\"text\":\"Cooling or temperature problems recur: Apollo 10 had fuel-cell exhaust-temperature cycling, and Apollo 15 discussed LCRU and camera temperatures.\",\"type\":\"recurrence\",\"citations\":[{\"file\":\"as10-tec\",\"marker\":\"[as10-tec p.640]\",\"page\":640,\"quote\":\"The condensor exhaust temperature is cycling on fuel cell 2 between the . . about 155 degrees about. It's cycling 2 cycles per minute.\"},{\"file\":\"as15-tec\",\"marker\":\"[as15-tec p.1392]\",\"page\":1392,\"quote\":\"It apparently was about 90 degrees on the LCRU and about 90 de - 92 degrees on the camera when it gave up the ghost.\"}]},{\"id\":\"c3\",\"text\":\"Docking difficulty recurs: Apollo 11's lunar module pilot called his docking less than smooth, and Apollo 14 controllers worried the probe would not retract.\",\"type\":\"recurrence\",\"citations\":[{\"file\":\"as11-cm\",\"marker\":\"[as11-cm p.51]\",\"page\":51,\"quote\":\"Yes, that wasn't the smoothest docking I've ever done.\"},{\"file\":\"as14-tec\",\"marker\":\"[as14-tec p.37]\",\"page\":37,\"quote\":\"Now, as I said, we've got some reservations. We're not - we're not sure, actually, the probe is going to retract, so you might keep that in mind.\"}]},{\"id\":\"c4\",\"text\":\"Computer or alarm problems recur: Apollo 12 had downlink too-fast alarms, and Apollo 14 had an expected 212 alarm from the CMC self-check.\",\"type\":\"recurrence\",\"citations\":[{\"file\":\"as12-tec\",\"marker\":\"[as12-tec p.542]\",\"page\":542,\"quote\":\"There's another one of those downlink too-fast alarms.\"},{\"file\":\"as14-tec\",\"marker\":\"[as14-tec p.997]\",\"page\":997,\"quote\":\"And I understand that this 212 alarm is expected - as a consequence of the CMC self-check.\"}]},{\"id\":\"c5\",\"text\":\"Equipment-handling trouble recurs: Apollo 12 had a broken camera handle, and Apollo 14 had camera-magazine noise and standby actuation.\",\"type\":\"recurrence\",\"citations\":[{\"file\":\"as12-tec\",\"marker\":\"[as12-tec p.737]\",\"page\":737,\"quote\":\"Yes, sir. That narrow knob came off the shaft that it was mounted to, therefore allowing all the pieces to fall apart.\"},{\"file\":\"as14-tec\",\"marker\":\"[as14-tec p.302]\",\"page\":302,\"quote\":\"Then, I went to STANDBY and then on to SINGLE-FRAME and punched the single frame and got the same noise.\"}]},{\"id\":\"c6\",\"text\":\"Power-system alarms recur: Apollo 10 had a fuel-cell exhaust-temperature MASTER ALARM, and Apollo 13 was working with severely limited remaining power.\",\"type\":\"recurrence\",\"citations\":[{\"file\":\"as10-tec\",\"marker\":\"[as10-tec p.631]\",\"page\":631,\"quote\":\"And one in every l0 cycles it rings the MASTER ALARM for module exhaust temperature on fuel cell 2.\"},{\"file\":\"as13-tec\",\"marker\":\"[as13-tec p.740]\",\"page\":740,\"quote\":\"With the present amount of power you've got in the I24, which is over 500 amp-hours, and the rate you're using them, we figure you've got a]_nost 12 hours of power left.\"}]}]}",
+  "reasoning_chars": 55378,
+  "stream_chunks": 3618,
+  "b2_chunks_k": 242,
+  "b2_est_tokens": 149909
+}

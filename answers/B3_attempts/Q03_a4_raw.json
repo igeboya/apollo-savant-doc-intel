@@ -1,0 +1,21 @@
+{
+  "ok": true,
+  "status_code": 200,
+  "latency_sec": 962.574,
+  "ttft_sec": 15.483,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 3380891,
+    "completion_tokens": 35047,
+    "total_tokens": 3415938,
+    "prompt_tokens_details": {
+      "cached_tokens": 3380864
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 34249
+    }
+  },
+  "content": "{\n  \"question_id\": \"Q03\",\n  \"answer\": \"Several problem kinds recur across missions: electrical/power failures (Apollo 12 and Apollo 15), computer program alarms (Apollo 12 and Apollo 15), communications/antenna trouble (Apollo 13 and Apollo 15), and docking-probe trouble (Apollo 12 and Apollo 14).\",\n  \"not_found\": false,\n  \"claims\": [\n    {\n      \"id\": \"c1\",\n      \"text\": \"Power/electrical problems occurred on more than one mission.\",\n      \"type\": \"recurrence\",\n      \"citations\": [\n        {\n          \"file\": \"as12-tec\",\n          \"marker\": \"[as12-tec p.5]\",\n          \"page\": 5,\n          \"quote\": \"Okay. I have a good GDC, and A1 has got the fuel cells back on, and we'll be working on our ac buses.\"\n        },\n        {\n          \"file\": \"as15-tec\",\n          \"marker\": \"[as15-tec p.94]\",\n          \"page\": 94,\n          \"quote\": \"We had an AC BUS 2 light and a MAIN BUS B UNDERVOLT. Voltage looks good, and AC BUS 2 looks good.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"c2\",\n      \"text\": \"Docking-probe problems occurred on more than one mission.\",\n      \"type\": \"recurrence\",\n      \"citations\": [\n        {\n          \"file\": \"as12-tec\",\n          \"marker\": \"[as12-tec p.26]\",\n          \"page\": 26,\n          \"quote\": \"Man, we'd better back off here and think about this one, Houston.\"\n        },\n        {\n          \"file\": \"as14-tec\",\n          \"marker\": \"[as14-tec p.29]\",\n          \"page\": 29,\n          \"quote\": \"I hit it pretty good and held 4 seconds on contact and we did not latch.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"c3\",\n      \"text\": \"Computer program alarms occurred on more than one mission.\",\n      \"type\": \"recurrence\",\n      \"citations\": [\n        {\n          \"file\": \"as12-tec\",\n          \"marker\": \"[as12-tec p.12]\",\n          \"page\": 12,\n          \"quote\": \"Okay. We Just got a PROG_AM ALARM 20430, whatever that is.\"\n        },\n        {\n          \"file\": \"as15-tec\",\n          \"marker\": \"[as15-tec p.330]\",\n          \"page\": 330,\n          \"quote\": \"Houston. We had a PROGRAM alarm 1106 noted.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"c4\",\n      \"text\": \"Communications/antenna problems occurred on more than one mission.\",\n      \"type\": \"recurrence\",\n      \"citations\": [\n        {\n          \"file\": \"as13-tec\",\n          \"marker\": \"[as13-tec p.204]\",\n          \"page\": 204,\n          \"quote\": \"We're having difficulty getting commands into the spacecraft. We'd like you to cycle your UP TELEMETRY switch to COMMAND RESET and OFF and then back to NORMAL. Over.\"\n        },\n        {\n          \"file\": \"as15-tec\",\n          \"marker\": \"[as15-tec p.94]\",\n          \"page\": 94,\n          \"quote\": \"About that time we had a loss of S-band. I don't know whether it was coincidental or not.\"\n        }\n      ]\n    }\n  ]\n}",
+  "reasoning_chars": 146134,
+  "stream_chunks": 5920
+}
